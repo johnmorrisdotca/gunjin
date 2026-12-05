@@ -6,6 +6,17 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The player's words and every piece name in Simplified Chinese: `language: "zh"`. `docs/strings-ja.md` and `docs/strings-zh.md` list every string beside its English, and a test holds every language to the English keys and every piece of every game.
+
+### Fixed
+
+- Japanese: the Hidden Capture Flag scout had no Japanese name and showed as 駒; it is 偵察兵. Several end-of-game lines read more naturally, and the result line joins without a stray space ("赤の勝ち。…").
+- A draw by repetition said the players had agreed to it; the line now gives the real reason.
+
+### Changed
+
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [0.2.2] - 2026-10-31

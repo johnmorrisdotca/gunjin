@@ -436,7 +436,6 @@ export function mountGunjin(
 
   const resultText = (winner: Player | null, reason: string): string => {
     const w = words(language());
-    if (winner === null) return `${w.draw}. ${w.finishAgreed}`;
     const description: Record<string, string> = {
       "objective-captured": w.finishObjective,
       "capture-threshold": w.finishThreshold,
@@ -447,7 +446,10 @@ export function mountGunjin(
       resigned: w.finishResigned,
       "agreed-draw": w.finishAgreed,
     };
-    return `${playerName(language(), winner)} ${w.winner}. ${description[reason] ?? ""}`;
+    const english = language() === "en";
+    const why = description[reason] ?? "";
+    const said = winner === null ? w.draw : `${playerName(language(), winner)}${english ? " " : ""}${w.winner}`;
+    return english ? `${said}. ${why}` : `${said}。${why}`;
   };
 
   update();

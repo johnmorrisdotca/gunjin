@@ -2,44 +2,44 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 40085,
-      "gzip": 12899
+      "minified": 43932,
+      "gzip": 14010
     },
     "./hasami": {
-      "minified": 15900,
-      "gzip": 4600
+      "minified": 15901,
+      "gzip": 4601
     },
     "./luzhanqi-mini": {
-      "minified": 15897,
-      "gzip": 4600
+      "minified": 15898,
+      "gzip": 4605
     },
     "./salpakan": {
-      "minified": 15871,
-      "gzip": 4595
+      "minified": 15872,
+      "gzip": 4600
     },
     "./stratego-lite": {
-      "minified": 17340,
-      "gzip": 4880
+      "minified": 17341,
+      "gzip": 4884
     },
     "./gunjin-shogi": {
-      "minified": 17028,
-      "gzip": 4844
+      "minified": 17029,
+      "gzip": 4843
     },
     "./trusted": {
-      "minified": 14465,
-      "gzip": 4040
+      "minified": 14466,
+      "gzip": 4045
     },
     "./views": {
-      "minified": 14658,
-      "gzip": 4054
+      "minified": 14659,
+      "gzip": 4058
     },
     "./draw": {
-      "minified": 11977,
-      "gzip": 4772
+      "minified": 15804,
+      "gzip": 5815
     },
     "./play": {
-      "minified": 37907,
-      "gzip": 12255
+      "minified": 41750,
+      "gzip": 13385
     }
   }
 }

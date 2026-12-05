@@ -10,7 +10,7 @@ import type { GameMode, Player } from "./types.ts";
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "zh";
 /** Board palettes shared with the game family.
  *
  * @example
@@ -34,7 +34,7 @@ export type Material = "ivory" | "wood" | "slate";
  */
 export type PieceStyle = "ink" | "tiles";
 
-/** English and Japanese interface labels used by the renderer and player.
+/** English, Japanese and Simplified Chinese interface labels used by the renderer and player.
  *
  * @example
  * ```ts
@@ -111,7 +111,7 @@ export const STRINGS = {
     selectPiece: "自分の駒を選びます。",
     selectTarget: "色のついた移動先を選びます。",
     invalidSetup: "この配置は、このゲームの配置ルールに合いません。",
-    stale: "操作が古くなっています。現在の盤面を読み直してください。",
+    stale: "操作が古くなっています。最新の盤面を読み込み直してください。",
     undoSetup: "最後の駒を戻す",
     submitSetup: "配置を確定",
     passButton: "端末を渡す",
@@ -133,14 +133,14 @@ export const STRINGS = {
     blue: "青",
     winner: "の勝ち",
     draw: "引き分け",
-    finishObjective: "目標の駒が取られました。",
-    finishThreshold: "駒の数の条件を満たしました。",
-    finishBlocked: "相手に合法手がありません。",
-    finishFlagWon: "旗が取られました。",
-    finishFlagHeld: "旗が敵陣の端まで進み、相手の応手を生き残りました。",
-    finishRepetition: "公開盤面が三回同じになりました。",
-    finishResigned: "投了しました。",
-    finishAgreed: "両者が引き分けに同意しました。",
+    finishObjective: "指揮官が取られました。",
+    finishThreshold: "相手の駒が一つだけになりました。",
+    finishBlocked: "相手に動かせる駒がありません。",
+    finishFlagWon: "軍旗が取られました。",
+    finishFlagHeld: "軍旗が敵陣の最奥まで進み、相手の一手を耐え抜きました。",
+    finishRepetition: "同じ局面が三回くり返されました。",
+    finishResigned: "相手が投了しました。",
+    finishAgreed: "両者が合意しました。",
     captured: "枚を取りました",
     role: "駒",
     opponent: "相手の駒",
@@ -156,11 +156,67 @@ export const STRINGS = {
       "gunjin-shogi": "軍人将棋・将棋部ルール",
     },
   },
+  zh: {
+    title: "军人",
+    pass: "请把设备交给指定的玩家，然后继续。",
+    setup: "把所有棋子摆在己方区域，然后提交布阵。",
+    turn: "移动一枚棋子。对方的军衔不会显示。",
+    captureFlagTurn: "选择一步走法。棋子交战时会亮出双方军衔。",
+    battleHistory: "最近的交战",
+    battle: "交战",
+    selectPiece: "选择一枚己方棋子。",
+    selectTarget: "选择一个高亮的目标格。",
+    invalidSetup: "这个布阵不符合本模式的摆放规则。",
+    stale: "这个操作已失效。请重新载入当前局面。",
+    undoSetup: "撤回上一枚棋子",
+    submitSetup: "完成布阵",
+    passButton: "传递设备",
+    undoPass: "新对局",
+    offerDraw: "提议和棋",
+    acceptDraw: "同意和棋",
+    declineDraw: "拒绝和棋",
+    resign: "认输",
+    newMatch: "新对局",
+    saveReplay: "保存公开棋谱",
+    settings: "设置",
+    material: "棋盘材质",
+    pieceStyle: "棋子样式",
+    mode: "游戏",
+    boardSize: "棋盘大小",
+    status: "对局状态",
+    board: "棋盘格子。用方向键移动，按 Enter 或空格键选择。",
+    red: "红方",
+    blue: "蓝方",
+    winner: "获胜",
+    draw: "和棋",
+    finishObjective: "统帅被吃掉了。",
+    finishThreshold: "对方只剩一枚棋子。",
+    finishBlocked: "对方没有合法的走法。",
+    finishFlagWon: "军旗被夺。",
+    finishFlagHeld: "军旗抵达对方底线，且对方走完一回合后仍未被夺。",
+    finishRepetition: "同一公开局面出现了三次。",
+    finishResigned: "对方认输。",
+    finishAgreed: "双方达成一致。",
+    captured: "枚棋子被吃",
+    role: "棋子",
+    opponent: "对方棋子",
+    camp: "行营",
+    headquarters: "大本营",
+    lake: "湖",
+    language: "语言",
+    modeNames: {
+      "hidden-hasami": "暗棋夹将棋",
+      "luzhanqi-mini": "陆战棋迷你版",
+      salpakan: "Salpakan 经典版",
+      "stratego-lite": "暗棋夺旗",
+      "gunjin-shogi": "军人将棋 · 社团规则",
+    },
+  },
 } as const;
 
 /** Returns the localized interface string table.
  *
- * @param language - The native English or Japanese display language.
+ * @param language - The display language: English, Japanese or Simplified Chinese.
  * @returns Returns the localized interface string table.
  * @example
  * ```ts
@@ -175,7 +231,7 @@ export function words(language: Language = "en") {
 
 /** Returns the localized name for one side.
  *
- * @param language - The native English or Japanese display language.
+ * @param language - The display language: English, Japanese or Simplified Chinese.
  * @param player - The acting player, 0 or 1; the lifecycle checks that this is the expected player.
  * @returns Returns the localized name for one side.
  * @example
@@ -191,7 +247,7 @@ export function playerName(language: Language, player: Player): string {
 
 /** Returns the localized display name for a ruleset.
  *
- * @param language - The native English or Japanese display language.
+ * @param language - The display language: English, Japanese or Simplified Chinese.
  * @param mode - The native rule-mode key.
  * @returns Returns the localized display name for a ruleset.
  * @example
@@ -207,7 +263,7 @@ export function modeName(language: Language, mode: GameMode): string {
 
 /** Returns a localized piece label, with a readable fallback for unknown roles.
  *
- * @param language - The native English or Japanese display language.
+ * @param language - The display language: English, Japanese or Simplified Chinese.
  * @param role - The native role identifier to label.
  * @returns Returns a localized piece label, with a readable fallback for unknown roles.
  * @example
@@ -218,6 +274,44 @@ export function modeName(language: Language, mode: GameMode): string {
  * ```
  */
 export function roleName(language: Language, role: string): string {
+  if (language === "zh") {
+    const zh: Record<string, string> = {
+      leader: "统帅",
+      guard: "卫兵",
+      commander: "司令",
+      officer: "军官",
+      soldier: "士兵",
+      engineer: "工兵",
+      bomb: "炸弹",
+      mine: "地雷",
+      flag: "军旗",
+      "five-star": "五星上将",
+      "four-star": "四星上将",
+      "three-star": "三星中将",
+      "two-star": "二星少将",
+      "one-star": "一星准将",
+      colonel: "上校",
+      "lieutenant-colonel": "中校",
+      major: "少校",
+      captain: "上尉",
+      "first-lieutenant": "中尉",
+      "second-lieutenant": "少尉",
+      sergeant: "中士",
+      private: "列兵",
+      spy: "间谍",
+      scout: "侦察兵",
+      marshal: "元帅",
+      general: "上将",
+      miner: "工兵",
+      lieutenant: "中尉",
+      "lieutenant-general": "中将",
+      "major-general": "少将",
+      aircraft: "飞机",
+      tank: "坦克",
+      cavalry: "骑兵",
+    };
+    return zh[role] ?? role;
+  }
   if (language === "ja") {
     const ja: Record<string, string> = {
       leader: "指揮官",
@@ -228,7 +322,7 @@ export function roleName(language: Language, role: string): string {
       engineer: "工兵",
       bomb: "爆弾",
       mine: "地雷",
-      flag: "旗",
+      flag: "軍旗",
       "five-star": "五つ星",
       "four-star": "四つ星",
       "three-star": "三つ星",
@@ -243,6 +337,7 @@ export function roleName(language: Language, role: string): string {
       sergeant: "軍曹",
       private: "兵",
       spy: "スパイ",
+      scout: "偵察兵",
       marshal: "元帥",
       general: "大将",
       miner: "工兵",

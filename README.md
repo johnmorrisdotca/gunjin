@@ -3,7 +3,7 @@
 <h1 align="center">Gunjin <sub>軍人</sub> — Hidden-rank strategy games</h1>
 
 <p align="center"><strong>Five hidden-rank strategy games, played face to face on one device.</strong><br>
-A typed, immutable game engine and a private pass-the-device browser player, in English and Japanese.</p>
+A typed, immutable game engine and a private pass-the-device browser player, in English, Japanese and Simplified Chinese.</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/gunjin/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/gunjin/actions/workflows/ci.yml/badge.svg"></a>
@@ -11,7 +11,7 @@ A typed, immutable game engine and a private pass-the-device browser player, in 
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/gunjin/docs/api/main/index.html"><img alt="12.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-12.9%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/gunjin/docs/api/main/index.html"><img alt="14.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-14.0%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/gunjin#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -100,8 +100,8 @@ match, each side must submit a valid roster before play begins. The
   device between turns. Opposing ranks stay hidden in the player view.
 - **Build your own interface.** Pure functions create matches, validate
   setups and moves, and produce redacted views and public replays.
-- **Choose a look.** The browser player supports English or Japanese, three
-  board materials, and two piece styles.
+- **Choose a look.** The browser player supports English, Japanese or
+  Simplified Chinese, three board materials, and two piece styles.
 - **Role-safe by design.** Views, public positions and replay records never carry a hidden rank that the rules keep from the other side; the full match is for trusted host code only.
 - **Use it anywhere.** Typed ES modules, no runtime dependencies, and no
   framework requirement.
@@ -503,9 +503,9 @@ console.log(blue.filter((piece) => piece.owner === 1 && piece.kind !== null).len
 console.log(blue.filter((piece) => piece.owner === 0 && piece.kind === null).length);  // 7: red's, with none
 ```
 
-### Words in two languages
+### Words in three languages
 
-Names, roles and the words of the player come in English and Japanese, and are plain functions, so a screen of your own can use them.
+Names, roles and the words of the player come in English, Japanese and Simplified Chinese, and are plain functions, so a screen of your own can use them.
 
 ```ts
 import { modeName, playerName, roleName, words } from "@johnmorrisdotca/gunjin";
@@ -612,7 +612,7 @@ a person with access to the browser process can inspect its memory.
 
 | Option | Values | Purpose |
 | --- | --- | --- |
-| `language` | `"en"`, `"ja"` | Interface language |
+| `language` | `"en"`, `"ja"`, `"zh"` | Interface language |
 | `material` | `"ivory"`, `"wood"`, `"slate"` | Board palette |
 | `pieceStyle` | `"ink"`, `"tiles"` | Circular or square piece marks |
 | `onChange` | `(position: PublicPosition) => void` | Receive redacted public position updates |
@@ -656,7 +656,7 @@ Any current browser with SVG and ES modules: Chrome, Edge, Firefox and Safari, o
 
 ## Languages
 
-The player's words are English and Japanese, chosen with the `language` option. Corrections to the Japanese are welcome as issues.
+The player's words are English, Japanese and Simplified Chinese (`"zh"`), chosen with the `language` option. Every string and piece name is listed beside its English in [docs/strings-ja.md](docs/strings-ja.md) and [docs/strings-zh.md](docs/strings-zh.md); corrections are welcome as issues. The demo page's own chooser is English and Japanese.
 
 ## Roadmap
 

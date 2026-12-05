@@ -216,6 +216,7 @@ function roleGlyph(kind: string, language: Language): string {
     flag: "F",
     private: "P",
     spy: "?",
+    scout: "Sc",
     "five-star": "5★",
     "four-star": "4★",
     "three-star": "3★",
@@ -239,6 +240,7 @@ function roleGlyph(kind: string, language: Language): string {
     cavalry: "Cav",
   };
   if (language === "ja") return glyphs[kind] ?? "駒";
+  if (language === "zh") return glyphs[kind] ?? "棋";
   return glyphs[kind] ?? roleName(language, kind).slice(0, 2);
 }
 
