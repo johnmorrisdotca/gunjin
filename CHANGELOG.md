@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
 ### Added
 
 - The player's words and every piece name in Simplified Chinese: `language: "zh"`. `docs/strings-ja.md` and `docs/strings-zh.md` list every string beside its English, and a test holds every language to the English keys and every piece of every game.
