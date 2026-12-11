@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Development uses the published Kazoku UI Biome config, Vitest coverage floors, Playwright screenshots and axe checks, and pnpm 10.34.10 with a seven-day dependency release age.
+- Increased light-theme text contrast on the demo and documentation pages.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added

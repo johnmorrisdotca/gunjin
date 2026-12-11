@@ -16,6 +16,15 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("docs/RULES.md", "site/rules.md");
+// The docs builder also uses this generated stylesheet. Keep the shared source intact.
+const familyCss = readFileSync("demo/family.css", "utf8").replace(
+  /^\/\* sha256 of every line after this one: [0-9a-f]+ \*\/\r?\n/,
+  "",
+);
+writeFileSync(
+  "site/family.css",
+  `${familyCss}\n/* WCAG AA contrast on the light page. */\n:root { --muted: #646961; }\n`,
+);
 const page = readFileSync("demo/index.html", "utf8")
   .replace(
     "<!--family-head-->",

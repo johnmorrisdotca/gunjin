@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { servePages } from "./serve.mjs";
 
-test("Docs follows initial and live language under the Pages prefix", async ({ page }) => {
-  const base = await servePages(page, "gunjin");
-  await page.goto(`${base}?lang=ja`);
+test("Docs follows initial and live language under the Pages prefix", async ({ page, baseURL }) => {
+  await servePages(page, baseURL);
+  await page.goto(`${baseURL}?lang=ja`);
   const docs = page.locator('[data-say="pageDocs"]');
   await expect(docs).toHaveText("ドキュメント");
   await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
@@ -11,14 +11,14 @@ test("Docs follows initial and live language under the Pages prefix", async ({ p
   await expect(docs).toHaveAttribute("href", "docs/index.html");
   await page.locator('button[data-lang="ja"]').click();
   await docs.click();
-  await expect(page).toHaveURL(`${base}docs/ja/index.html`);
+  await expect(page).toHaveURL(`${baseURL}docs/ja/index.html`);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
 });
-test("API reference returns to the native player through Japanese docs", async ({ page }) => {
+test("API reference returns to the native player through Japanese docs", async ({ page, baseURL }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  const base = await servePages(page, "gunjin");
-  await page.goto(`${base}api.html`);
+  await servePages(page, baseURL);
+  await page.goto(`${baseURL}api.html`);
   await expect(page.locator("h1")).toHaveText("Gunjin API: every export");
   await page.locator("#hasami-createHasamiMatch h3 a").click();
   await expect(page.locator("h1")).toContainText("createHasamiMatch");

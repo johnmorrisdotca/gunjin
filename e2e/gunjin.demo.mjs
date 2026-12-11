@@ -1,7 +1,6 @@
+import process from "node:process";
 import { expect, test } from "@playwright/test";
 import { servePages } from "./serve.mjs";
-
-const ROOT = "gunjin";
 
 /** Places a side's whole roster by tapping these cells in order, then hands the device on. */
 async function arrange(page, cells) {
@@ -11,11 +10,40 @@ async function arrange(page, cells) {
 }
 const cellsFrom = (first, count) => Array.from({ length: count }, (_, index) => first + index);
 
-test("Gunjin opens a private setup screen and keeps ranks out of public views", async ({ page }) => {
+test("desktop private setup matches its screenshot", async ({ page, baseURL }, { project }) => {
+  test.skip(process.platform !== "linux" || project.name !== "chromium-desk", "Baseline is Linux desktop Chromium.");
+  await servePages(page, baseURL);
+  await page.setViewportSize({ width: 1280, height: 1200 });
+  await page.goto(baseURL);
+  await page.locator('.gj-cell[data-cell="72"]').click();
+  await expect(page.locator(".gj-setup-count")).toContainText("2 / 9");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.mouse.move(0, 0);
+  await expect(page).toHaveScreenshot("private-setup.png", { animations: "disabled", caret: "hide", scale: "css" });
+});
+
+test("phone play with hidden opponent ranks matches its screenshot", async ({ page, baseURL }, { project }) => {
+  test.skip(process.platform !== "linux" || project.name !== "chromium-phone", "Baseline is Linux phone Chromium.");
+  await servePages(page, baseURL);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto(baseURL);
+  await arrange(page, cellsFrom(72, 9));
+  await arrange(page, cellsFrom(0, 9));
+  await expect(page.locator('svg g[data-hidden="true"]')).toHaveCount(9);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.mouse.move(0, 0);
+  await expect(page.locator(".panel")).toHaveScreenshot("hidden-ranks.png", {
+    animations: "disabled",
+    caret: "hide",
+    scale: "css",
+  });
+});
+
+test("Gunjin opens a private setup screen and keeps ranks out of public views", async ({ page, baseURL }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   await expect(page.locator(".gj-cell")).toHaveCount(81);
   await expect(page.locator(".gj-setup-count")).toContainText("1 / 9");
   await page.getByLabel("Game", { exact: true }).selectOption("luzhanqi-mini");
@@ -25,11 +53,11 @@ test("Gunjin opens a private setup screen and keeps ranks out of public views", 
   expect(errors).toEqual([]);
 });
 
-test("every one of the five games opens its setup screen", async ({ page }) => {
+test("every one of the five games opens its setup screen", async ({ page, baseURL }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   for (const [mode, cells] of [
     ["hidden-hasami", 81],
     ["luzhanqi-mini", 56],
@@ -44,20 +72,23 @@ test("every one of the five games opens its setup screen", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("the library the page imports is served beside it, under the name the site is published at", async ({ page }) => {
-  const base = await servePages(page, ROOT);
+test("the library the page imports is served beside it, under the name the site is published at", async ({
+  page,
+  baseURL,
+}) => {
+  await servePages(page, baseURL);
   const failed = [];
   page.on("response", (response) => {
     if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
   });
-  await page.goto(base);
+  await page.goto(baseURL);
   await expect(page.locator(".gj-cell")).toHaveCount(81);
   expect(failed).toEqual([]);
 });
 
-test("hidden Hasami passes setup privately, moves, and saves a public record", async ({ page }) => {
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+test("hidden Hasami passes setup privately, moves, and saves a public record", async ({ page, baseURL }) => {
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   await page.getByLabel("Game", { exact: true }).selectOption("hidden-hasami");
   await page.getByRole("button", { name: "New game" }).click();
   await arrange(page, cellsFrom(72, 9));
@@ -74,11 +105,14 @@ test("hidden Hasami passes setup privately, moves, and saves a public record", a
   expect(download.suggestedFilename()).toMatch(/^gunjin-public-replay-/);
 });
 
-test("a Gunjin Shogi game is played to its end: the colonel takes the flag and its side wins", async ({ page }) => {
+test("a Gunjin Shogi game is played to its end: the colonel takes the flag and its side wins", async ({
+  page,
+  baseURL,
+}) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   await page.getByLabel("Game", { exact: true }).selectOption("gunjin-shogi");
   await page.getByRole("button", { name: "New game" }).click();
   // The pieces go down in roster order, the flag last. First side: rows 6 to 9, flag on cell 75. Second side: cells 0 to 29, then the flag on cell 31.
@@ -100,11 +134,14 @@ test("a Gunjin Shogi game is played to its end: the colonel takes the flag and i
   expect(errors).toEqual([]);
 });
 
-test("Hidden Capture Flag's two lakes are drawn, and named to a screen reader, in light and dark", async ({ page }) => {
+test("Hidden Capture Flag's two lakes are drawn, and named to a screen reader, in light and dark", async ({
+  page,
+  baseURL,
+}) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   await page.getByLabel("Game", { exact: true }).selectOption("stratego-lite");
   await page.getByRole("button", { name: "New game" }).click();
   await expect(page.locator(".gj-cell")).toHaveCount(100);
@@ -126,10 +163,10 @@ test("Hidden Capture Flag's two lakes are drawn, and named to a screen reader, i
   expect(errors).toEqual([]);
 });
 
-test("the setting rows do not overlap at a phone's width", async ({ page }) => {
+test("the setting rows do not overlap at a phone's width", async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const base = await servePages(page, ROOT);
-  await page.goto(base);
+  await servePages(page, baseURL);
+  await page.goto(baseURL);
   await expect(page.locator(".gj-cell")).toHaveCount(81);
   const boxes = await page.locator(".controls select").evaluateAll((list) =>
     list

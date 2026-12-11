@@ -1,3 +1,6 @@
 # Agents: gunjin
 
 - **Ports.** Only 8525 to 8549 (this repo's block): 8525 demo and dev server, 8526 browser tests, 8527 pictures, 8528 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Lint, format and types.** Use `pnpm lint` for Biome checks, `pnpm format` for formatting and safe fixes, and `pnpm typecheck` for strict TypeScript with `noUncheckedIndexedAccess`. Biome extends the published Kazoku UI config and keeps Gunjin's 120-column format.
+- **Gate and coverage.** Run `pnpm check` for lint, types, build, Vitest v8 coverage, the packed package check, presentation and source file sizes. Use `pnpm test` for unit tests or `pnpm test:coverage` for the full report. Coverage floors in `vitest.config.mjs` may only rise.
+- **Browser checks.** Run `GUNJIN_TEST_PORT=8526 pnpm test:demo` for Playwright behavior, screenshot and axe tests. Use the Linux Playwright image pinned in `.github/workflows/ci.yml` for screenshot comparisons and updates. Use your assigned port in a worktree.
