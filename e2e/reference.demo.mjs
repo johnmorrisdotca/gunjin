@@ -4,13 +4,13 @@ import { servePages } from "./serve.mjs";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const id = pkg.name.split("/")[1];
-test("the API reference covers every entry and fits a phone", async ({ page }) => {
+test("the API reference covers every entry and fits a phone", async ({ page, baseURL }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
-  const base = await servePages(page, id);
+  await servePages(page, baseURL);
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto(`${base}api.html`);
+    await page.goto(`${baseURL}api.html`);
     await expect(page.locator("h1")).toContainText(id[0].toUpperCase() + id.slice(1));
     await expect(page.locator(".api-entry")).toHaveCount(Object.keys(pkg.exports).length);
     expect(await page.locator(".api-entry article h3 a").count()).toBeGreaterThan(20);

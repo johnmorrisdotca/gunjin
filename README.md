@@ -748,16 +748,27 @@ Gunjin is one of thirty-two packages, each made for the same site, each at
 
 ## Development
 
+Use an official Node.js release and pnpm 10.34.10. The gate uses Biome for lint and formatting, strict TypeScript, and Vitest with v8 coverage floors. The floors in `vitest.config.mjs` may only rise.
+
+公式の Node.js リリースと pnpm 10.34.10 を使います。Biome でリントと書式を確認し、TypeScript の厳密な型チェックと、v8 カバレッジの下限を設定した Vitest を実行します。下限は引き上げることだけができます。
+
 ```sh
 pnpm install
-pnpm check          # lint, types, tests and the presentation checks
+pnpm check          # Biome, types, build, coverage, packed package, presentation and size
+pnpm lint           # Biome lint and formatting checks
+pnpm test:coverage  # Vitest with coverage floors
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
 pnpm docs:check       # typecheck and run API and guide examples
 pnpm docs:site        # build the docs and local search index
-pnpm test:demo      # build the demo and play it in a real browser, at a phone's width and a desk's
+GUNJIN_TEST_PORT=8526 pnpm test:demo  # Playwright behavior, screenshots and axe
+GUNJIN_TEST_PORT=8526 pnpm test:demo --grep "matches its screenshot" --update-snapshots
 pnpm screenshots:readme  # retake the README's pictures (docs/images) from the built demo, in light and dark
 pnpm test:readme    # run every ts and js example in this README against the built package
 ```
+
+Playwright checks desktop and phone layouts in Chromium and the phone layout in WebKit. Use the Linux Playwright image pinned in `.github/workflows/ci.yml` to compare or update the desktop and phone Chromium screenshots. The axe checks cover the demo, documentation and API index.
+
+Playwright では Chromium でデスクトップとスマートフォン、WebKit でスマートフォンの表示と動作を確認します。Chromium の画像を比較・更新するときは、CI と同じ Linux イメージを使います。デモ、ドキュメント、API 一覧のアクセシビリティは axe で確認します。
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the project conventions and checks.
 
