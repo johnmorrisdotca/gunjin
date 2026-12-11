@@ -130,13 +130,17 @@
     "check:size": "node scripts/check-size.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "^1.4.0",
     "@playwright/test": "^1.63.0",
+    "@vitest/coverage-v8": "5.0.3",
     "esbuild": "^0.28.0",
+    "happy-dom": "^21.0.4",
     "marked": "^18.0.0",
     "pagefind": "^1.5.2",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.0"
+    "vitest": "5.0.3"
   },
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@10.34.10"
 }
