@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
 ### Added
 
 - The player's words and every piece name in French: `language: "fr"`. `docs/strings-fr.md` lists every string beside its English, and the result line reads "Rouge gagne. …" with the English punctuation.
