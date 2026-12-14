@@ -1,3 +1,4 @@
+import { FR, FR_ROLES } from "./strings-fr.data.ts";
 import type { GameMode, Player } from "./types.ts";
 
 /** Supported interface locales.
@@ -10,7 +11,7 @@ import type { GameMode, Player } from "./types.ts";
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja" | "zh";
+export type Language = "en" | "ja" | "zh" | "fr";
 /** Board palettes shared with the game family.
  *
  * @example
@@ -34,7 +35,7 @@ export type Material = "ivory" | "wood" | "slate";
  */
 export type PieceStyle = "ink" | "tiles";
 
-/** English, Japanese and Simplified Chinese interface labels used by the renderer and player.
+/** English, Japanese, Simplified Chinese and French interface labels used by the renderer and player.
  *
  * @example
  * ```ts
@@ -212,11 +213,12 @@ export const STRINGS = {
       "gunjin-shogi": "军人将棋 · 社团规则",
     },
   },
+  fr: FR,
 } as const;
 
 /** Returns the localized interface string table.
  *
- * @param language - The display language: English, Japanese or Simplified Chinese.
+ * @param language - The display language: English, Japanese, Simplified Chinese or French.
  * @returns Returns the localized interface string table.
  * @example
  * ```ts
@@ -231,7 +233,7 @@ export function words(language: Language = "en") {
 
 /** Returns the localized name for one side.
  *
- * @param language - The display language: English, Japanese or Simplified Chinese.
+ * @param language - The display language: English, Japanese, Simplified Chinese or French.
  * @param player - The acting player, 0 or 1; the lifecycle checks that this is the expected player.
  * @returns Returns the localized name for one side.
  * @example
@@ -247,7 +249,7 @@ export function playerName(language: Language, player: Player): string {
 
 /** Returns the localized display name for a ruleset.
  *
- * @param language - The display language: English, Japanese or Simplified Chinese.
+ * @param language - The display language: English, Japanese, Simplified Chinese or French.
  * @param mode - The native rule-mode key.
  * @returns Returns the localized display name for a ruleset.
  * @example
@@ -263,7 +265,7 @@ export function modeName(language: Language, mode: GameMode): string {
 
 /** Returns a localized piece label, with a readable fallback for unknown roles.
  *
- * @param language - The display language: English, Japanese or Simplified Chinese.
+ * @param language - The display language: English, Japanese, Simplified Chinese or French.
  * @param role - The native role identifier to label.
  * @returns Returns a localized piece label, with a readable fallback for unknown roles.
  * @example
@@ -274,6 +276,7 @@ export function modeName(language: Language, mode: GameMode): string {
  * ```
  */
 export function roleName(language: Language, role: string): string {
+  if (language === "fr") return FR_ROLES[role] ?? role;
   if (language === "zh") {
     const zh: Record<string, string> = {
       leader: "统帅",

@@ -107,6 +107,21 @@ describe("the native hotseat player", () => {
     expect(decodePublicReplay(game.replay())?.result).toEqual({ winner: null, reason: "agreed-draw" });
   });
 
+  it("says a draw in French with the same punctuation as English", () => {
+    const host = makeHost();
+    const game = mountGunjin(host, newMatch());
+    placeHomeRow(host, 42);
+    clickButton(host, "Pass device");
+    placeHomeRow(host, 0);
+    clickButton(host, "Pass device");
+    game.set({ language: "fr" });
+    clickButton(host, "Proposer une partie nulle");
+    clickButton(host, "Passer l'appareil");
+    clickButton(host, "Accepter la partie nulle");
+    expect(status(host)).toBe("Partie nulle. Les joueurs se sont entendus sur une partie nulle.");
+    expect(game.view().phase).toBe("finished");
+  });
+
   it("updates one mount's locale and preserves another mount when destroyed", () => {
     const host = makeHost();
     const first = mountGunjin(host, newMatch());

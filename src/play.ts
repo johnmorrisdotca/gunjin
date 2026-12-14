@@ -271,7 +271,7 @@ export function mountGunjin(
         for (const event of battles) {
           const [attacker, defender] = event.revealed!;
           const item = document.createElement("li");
-          item.textContent = `${w.battle} ${event.turn}: ${playerName(language(), attacker!.owner)} ${roleName(language(), attacker!.kind)} · ${playerName(language(), defender!.owner)} ${roleName(language(), defender!.kind)}`;
+          item.textContent = `${w.battle} ${event.turn}${language() === "fr" ? "\u00a0" : ""}: ${playerName(language(), attacker!.owner)} ${roleName(language(), attacker!.kind)} · ${playerName(language(), defender!.owner)} ${roleName(language(), defender!.kind)}`;
           list.append(item);
         }
         history.append(heading, list);
@@ -446,7 +446,7 @@ export function mountGunjin(
       resigned: w.finishResigned,
       "agreed-draw": w.finishAgreed,
     };
-    const english = language() === "en";
+    const english = language() === "en" || language() === "fr";
     const why = description[reason] ?? "";
     const said = winner === null ? w.draw : `${playerName(language(), winner)}${english ? " " : ""}${w.winner}`;
     return english ? `${said}. ${why}` : `${said}。${why}`;

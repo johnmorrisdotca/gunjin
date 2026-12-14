@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The player's words and every piece name in French: `language: "fr"`. `docs/strings-fr.md` lists every string beside its English, and the result line reads "Rouge gagne. …" with the English punctuation.
+
 ### Changed
 
 - Development uses the published Kazoku UI Biome config, Vitest coverage floors, Playwright screenshots and axe checks, and pnpm 10.34.10 with a seven-day dependency release age.

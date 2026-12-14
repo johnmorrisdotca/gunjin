@@ -10,10 +10,11 @@ const flat = (table, prefix = "") =>
     typeof value === "string" ? [[prefix + key, value]] : flat(value, `${prefix}${key}.`),
   );
 
-describe("the words, in English, Japanese and Simplified Chinese", () => {
+describe("the words, in English, Japanese, Simplified Chinese and French", () => {
   for (const [code, name] of [
     ["ja", "Japanese"],
     ["zh", "Simplified Chinese"],
+    ["fr", "French"],
   ]) {
     it(`${name} has every English string, and none is empty`, () => {
       expect(flat(STRINGS[code]).map(([key]) => key)).toEqual(flat(STRINGS.en).map(([key]) => key));
@@ -47,4 +48,13 @@ ${rows.join("\n")}
       expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
     });
   }
+
+  it("French keeps its punctuation and leaves no English behind", () => {
+    for (const [key, line] of flat(STRINGS.fr)) {
+      expect(line, key).not.toMatch(/\S[:;?!]/u);
+      expect(line, key).not.toMatch(/\s{2}/u);
+    }
+    expect(roleName("fr", "lieutenant-general")).toBe("Lieutenant-général");
+    expect(roleName("fr", "no-such-piece")).toBe("no-such-piece");
+  });
 });
