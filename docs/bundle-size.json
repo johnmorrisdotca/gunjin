@@ -3,43 +3,43 @@
   "entries": {
     ".": {
       "minified": 47118,
-      "gzip": 15035
+      "gzip": 15124
     },
     "./hasami": {
       "minified": 15901,
-      "gzip": 4589
+      "gzip": 4601
     },
     "./luzhanqi-mini": {
       "minified": 15898,
-      "gzip": 4590
+      "gzip": 4605
     },
     "./salpakan": {
       "minified": 15872,
-      "gzip": 4588
+      "gzip": 4600
     },
     "./stratego-lite": {
       "minified": 17341,
-      "gzip": 4874
+      "gzip": 4884
     },
     "./gunjin-shogi": {
       "minified": 17029,
-      "gzip": 4832
+      "gzip": 4843
     },
     "./trusted": {
       "minified": 14466,
-      "gzip": 4030
+      "gzip": 4045
     },
     "./views": {
       "minified": 14659,
-      "gzip": 4037
+      "gzip": 4058
     },
     "./draw": {
       "minified": 18951,
-      "gzip": 6793
+      "gzip": 6906
     },
     "./play": {
       "minified": 44940,
-      "gzip": 14320
+      "gzip": 14498
     }
   }
 }
