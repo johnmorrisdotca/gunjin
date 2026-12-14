@@ -3,7 +3,7 @@
   "entries": {
     ".": {
       "minified": 47118,
-      "gzip": 14947
+      "gzip": 15035
     },
     "./hasami": {
       "minified": 15901,
