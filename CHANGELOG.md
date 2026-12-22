@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese, with the longer recipes and tables moved into guides under `docs/guides/`, and the package keywords are filled in.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
