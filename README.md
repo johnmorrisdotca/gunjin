@@ -218,9 +218,9 @@ Each picture is a real game, drawn by the package, taken from [the demo](https:/
 
 ## Use it in your project / プロジェクトで使う
 
-Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table under [API](docs/guides/games-and-entry-points.md#entry-points) says which entry holds which.
+Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table in [Games and entry points](docs/guides/games-and-entry-points.md#entry-points) says which entry holds which.
 
-Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[API](docs/guides/ja/games-and-entry-points.md#エントリーポイント)の表で確認できます。
+Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[ゲームとエントリーポイント](docs/guides/ja/games-and-entry-points.md#エントリーポイント)の表で確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -286,7 +286,7 @@ Draw a board from a view with `drawGunjinBoard` and build your own screens, or r
 
 Each example is a whole recipe: copy it, and it works. They are run, in CI, against the built package, so none of them is a guess (`pnpm test:readme`). Output, where there is some, is shown under the example.
 
-どの例もそれだけで完結していて、コピーすればそのまま動きます。ビルド済みのパッケージを使って CI で実際に動作を確かめています（`pnpm test:readme`）。出力がある場合は例の下に載せています。
+どの例もそれだけで完結していて、コピーすればそのまま動きます。推測で書いた例はなく、ビルド済みのパッケージを使って CI で実際に動作を確かめています（`pnpm test:readme`）。出力がある場合は例の下に載せています。
 
 ### A whole match, from setup to the first move / 配置から最初の一手まで
 
@@ -407,14 +407,14 @@ The longer sections are in these guides.
 | --- | --- |
 | [Match recipes](docs/guides/match-recipes.md)<br>[対局の使用例](docs/guides/ja/match-recipes.md) | Late moves, endings, saved games and a host that keeps the secret.<br>遅れて届いた手、対局の終了、保存、非公開の情報を守るホストの例です。 |
 | [Board and display recipes](docs/guides/board-recipes.md)<br>[盤と表示の使用例](docs/guides/ja/board-recipes.md) | Compare the games, find the camps, and use the words, colours and events.<br>ゲームの比較、安全地帯と司令部の位置、表示する言葉、色、対局の変化を知る方法の例です。 |
-| [Games and entry points](docs/guides/games-and-entry-points.md)<br>[ゲームと API の一覧](docs/guides/ja/games-and-entry-points.md) | The five games, the entry points and the calls to learn first.<br>5つのゲーム、エントリーポイント、まず覚える関数をまとめています。 |
+| [Games and entry points](docs/guides/games-and-entry-points.md)<br>[ゲームとエントリーポイント](docs/guides/ja/games-and-entry-points.md) | The five games, the entry points and the calls to learn first.<br>5つのゲーム、エントリーポイント、まず覚える関数をまとめています。 |
 | [Theming and accessibility](docs/guides/theming-and-accessibility.md)<br>[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md) | Change how the player looks, and see how to use it with a keyboard or a screen reader.<br>プレイヤーの見た目の変え方と、キーボードやスクリーンリーダーでの使い方を説明します。 |
 
 ## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/gunjin/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/gunjin/api.html) retains export anchors.
 
-[ドキュメント](https://johnmorrisdotca.github.io/gunjin/docs/)には、英語と日本語を対にしたガイド、サイト内検索、動作確認済みの使用例があります。[API 一覧](https://johnmorrisdotca.github.io/gunjin/api.html)では、公開項目へのアンカーが保たれています。
+[ドキュメント](https://johnmorrisdotca.github.io/gunjin/docs/)には、英語と日本語を対にしたガイド、サイト内検索、動作確認済みの使用例があります。[API 一覧](https://johnmorrisdotca.github.io/gunjin/api.html)では、公開している項目ごとのリンク先も残しています。
 
 The [API reference](https://johnmorrisdotca.github.io/gunjin/api.html) lists every export of every entry point with its signature and its doc comment. It is made from the source by `pnpm site`, so it cannot fall behind the code, and the same information is in [docs/API.md](docs/API.md).
 
@@ -460,29 +460,29 @@ The player's words are English, Japanese, Simplified Chinese (`"zh"`) and French
 
 The package is an engine and a same-device player, and the limits above are meant: no accounts, matchmaking or network transport. Nothing else is promised for a date, and nothing in the engine or the player is known to be missing; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/gunjin/issues).
 
-このパッケージはエンジンと、1台の端末で遊ぶためのプレイヤーです。アカウント、対戦相手を探す機能、ネットワーク通信を提供しないのは意図したものです。ほかの機能の提供日を約束しておらず、エンジンやプレイヤーに足りないと分かっている機能もありません。アイデアは [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。
+このパッケージはエンジンと、1台の端末で遊ぶためのプレイヤーです。アカウント、対戦相手を探す機能、ネットワーク通信を提供しないのは意図したものです。このほかに時期を約束した予定はなく、エンジンやプレイヤーに足りないと分かっている機能もありません。アイデアは [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。
 
 ## Architecture / 仕組み
 
 The five rule modules, shared lifecycle and redacted rendering are explained in the [architecture guide](docs/guides/architecture.md), with the complete source tree and original description preserved there.
 
-[仕組みのガイド](docs/guides/architecture.md)では、5つのルールモジュール、対局の共通の流れ、非公開の情報を除いた描画を説明しています。ソースのディレクトリー構成全体と元の説明も、そこに残しています。
+[仕組みのガイド](docs/guides/architecture.md)では、5つのルールモジュール、対局の共通の流れ、非公開の情報を除いた描画を説明しています。ソースのディレクトリー構成全体と、もとの説明も載せています。
 
 <a name="the-name"></a>
 
 ## The name / 名前について
 
-*Gunjin* (軍人) is Japanese for a soldier or military person, read ぐんじん, said in three beats, *gun-ji-n*. It is
+*Gunjin* (軍人) is Japanese for a soldier or military person, read ぐんじん (*gunjin*). It is
 the first word of 軍人将棋 (*gunjin shōgi*), "soldier chess", the hidden-rank Japanese army game that gives the
 package its name and one of its five modes. ([Wiktionary: 軍人](https://en.wiktionary.org/wiki/軍人).)
 
-*Gunjin*（軍人）は兵士や軍に属する人を指す日本語です。「ぐんじん」と読み、*gun-ji-n* の3拍で発音します。相手に駒の階級を隠す日本の軍隊を題材にしたゲーム、軍人将棋（*gunjin shōgi*、英語では「soldier chess」）の最初の言葉です。このパッケージの名前は軍人将棋に由来し、軍人将棋は収録する5つのゲームの一つでもあります。（[Wiktionary: 軍人](https://en.wiktionary.org/wiki/軍人)）
+*Gunjin*（軍人）は兵士や軍に属する人を指す日本語です。「ぐんじん」（*gunjin*）と読みます。相手に駒の階級を隠す日本の軍隊を題材にしたゲーム、軍人将棋（*gunjin shōgi*、英語では「soldier chess」）の最初の2文字です。このパッケージの名前は軍人将棋に由来し、軍人将棋は収録する5つのゲームの一つでもあります。（[Wiktionary: 軍人](https://en.wiktionary.org/wiki/軍人)）
 
 ## Where it comes from, and where it is used / 由来と利用例
 
 Gunjin Shogi (軍人将棋) is the Japanese hidden-rank army game that names the package, and the other four modes are in the same family of hidden-rank games: Hasami Shogi, Luzhanqi, Salpakan and Stratego. Their rules are common property, and each mode here is written in its own words and called an adaptation wherever it departs from a traditional ruleset. The sources are listed under References in [docs/RULES.md](docs/RULES.md).
 
-パッケージ名のもとになった軍人将棋は、駒の階級を隠す日本の軍隊を題材にしたゲームです。ほかの4つも、挟み将棋、陸戦棋、Salpakan、Stratego をもとにした、同じく階級を隠すゲームです。もとのルールはみんなのもので、ここでは各ゲームのルールを独自の言葉で書き、従来のルールと異なるものはアレンジと呼んでいます。出典は [docs/RULES.md](docs/RULES.md) の References にまとめています。
+パッケージ名のもとになった軍人将棋は、駒の階級を隠す日本の軍隊を題材にしたゲームです。ほかの4つも、挟み将棋、陸戦棋、Salpakan、Stratego をもとにした、同じく階級を隠すゲームです。もとのルールは誰でも使えるもので、ここでは各ゲームのルールを独自の言葉で書き、従来のルールと異なるものはアレンジと呼んでいます。出典は [docs/RULES.md](docs/RULES.md) の References にまとめています。
 
 ### Used by / 利用例
 
@@ -596,10 +596,10 @@ follow [SECURITY.md](SECURITY.md).
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md), newest first, in the Keep a Changelog form, with the date of each, and the version follows semantic versioning. The releases are also on the [releases page](https://github.com/johnmorrisdotca/gunjin/releases), each with the tarball that npm publishes.
 
-[CHANGELOG.md](./CHANGELOG.md) には、すべてのリリースを Keep a Changelog 形式で、新しい順に日付とともに載せています。バージョン番号はセマンティックバージョニングに従います。[リリースページ](https://github.com/johnmorrisdotca/gunjin/releases)にも各リリースがあり、それぞれにパッケージレジストリーで公開される tarball が付いています。
+[CHANGELOG.md](./CHANGELOG.md) には、すべてのリリースを Keep a Changelog 形式で、新しい順に日付とともに載せています。バージョン番号はセマンティックバージョニングに従います。[リリースページ](https://github.com/johnmorrisdotca/gunjin/releases)にも各リリースがあり、それぞれに npm で公開するものと同じ tarball が付いています。
 
 ## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The code, the documentation and the pictures in this README are under the same licence. The five rule sets are written in the package's own words; the traditional games they adapt, and the sources for each, are named in [docs/RULES.md](docs/RULES.md). The package ships no art, sound or data under another licence.
 
-ライセンスは [MIT](./LICENSE) です。著作権者は上記のとおりです。コード、ドキュメント、この README の画像には同じライセンスが適用されます。5つのゲームのルールは、このパッケージ独自の言葉で書いています。もとになった従来のゲームとそれぞれの出典は [docs/RULES.md](docs/RULES.md) に載せています。別のライセンスの画像、音声、データはパッケージに含まれません。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。コード、ドキュメント、この README の画像には同じライセンスが適用されます。5つのゲームのルールは、このパッケージ独自の言葉で書いています。もとになった従来のゲームとそれぞれの出典は [docs/RULES.md](docs/RULES.md) に載せています。別のライセンスの画像、音声、データはパッケージに含まれません。

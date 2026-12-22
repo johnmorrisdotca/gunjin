@@ -11,7 +11,7 @@ description: Change how the player looks, and see how to use it with a keyboard 
 
 | Option | Values | Purpose |
 | --- | --- | --- |
-| `language` | `"en"`, `"ja"`, `"zh"` | Interface language |
+| `language` | `"en"`, `"ja"`, `"zh"`, `"fr"` | Interface language |
 | `material` | `"ivory"`, `"wood"`, `"slate"` | Board palette |
 | `pieceStyle` | `"ink"`, `"tiles"` | Circular or square piece marks |
 | `onChange` | `(position: PublicPosition) => void` | Receive redacted public position updates |
