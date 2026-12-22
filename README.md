@@ -130,8 +130,8 @@ match, each side must submit a valid roster before play begins. The
 - **Use it anywhere.** Typed ES modules, no runtime dependencies, and no
   framework requirement.
   **実行環境を選びません。** 型付きの ES モジュールで、実行時の依存パッケージはなく、フレームワークも不要です。
-- **Playable from the keyboard.** Every cell is a button; the arrow keys move between cells, and Enter or Space chooses. See [Accessibility](#accessibility).
-  **キーボードで遊べます。** すべてのマスがボタンになっていて、矢印キーでマスを移り、Enter または Space で選びます。[アクセシビリティ](#accessibility)を参照してください。
+- **Playable from the keyboard.** Every cell is a button; the arrow keys move between cells, and Enter or Space chooses. See [Accessibility](#accessibility--アクセシビリティ).
+  **キーボードで遊べます。** すべてのマスがボタンになっていて、矢印キーでマスを移り、Enter または Space で選びます。[アクセシビリティ](#accessibility--アクセシビリティ)を参照してください。
 - **Stale input is refused.** A setup, a move or a handoff names the step or turn it was made for, so a repeated or late request cannot be applied twice.
   **古い操作は受け付けません。** 配置、駒の移動、端末の受け渡しには、その操作を行った段階や手番を指定します。同じ要求が繰り返し届いたり遅れて届いたりしても、二重に反映されません。
 
@@ -218,9 +218,9 @@ Each picture is a real game, drawn by the package, taken from [the demo](https:/
 
 ## Use it in your project / プロジェクトで使う
 
-Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table under [API](#entry-points) says which entry holds which.
+Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table under [API](#entry-points--エントリーポイント) says which entry holds which.
 
-Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[API](#entry-points)の表で確認できます。
+Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[API](#entry-points--エントリーポイント)の表で確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -278,9 +278,9 @@ With a bundler, the same two imports are `@johnmorrisdotca/gunjin/gunjin-shogi` 
 
 ### 3. Anything else / その他の使い方
 
-Draw a board from a view with `drawGunjinBoard` and build your own screens, or run the engine in a worker, a test or a server. The recipes are under [Examples](#examples).
+Draw a board from a view with `drawGunjinBoard` and build your own screens, or run the engine in a worker, a test or a server. The recipes are under [Examples](#examples--使用例).
 
-`drawGunjinBoard` で表示用データから盤を描いて独自の画面を作ったり、ワーカーやテスト、サーバーでエンジンを動かしたりできます。手順は[使用例](#examples)にあります。
+`drawGunjinBoard` で表示用データから盤を描いて独自の画面を作ったり、ワーカーやテスト、サーバーでエンジンを動かしたりできます。手順は[使用例](#examples--使用例)にあります。
 
 ## Examples / 使用例
 
@@ -672,9 +672,9 @@ Each concern is an entry of its own, so a page loads only what it uses.
 | `@johnmorrisdotca/gunjin/draw` | SVG board drawing<br>盤を SVG で描きます。 |
 | `@johnmorrisdotca/gunjin/play` | Pass-the-device browser player<br>端末を受け渡しながら遊べるブラウザープレイヤーです。 |
 
-The **generic match calls**, `createMatch(mode, size?)`, `rosterForSetup`, `submitSetup`, `acknowledgePass` and `playMove`, take a match of any mode, and are exported by `/stratego-lite` and `/gunjin-shogi`. The other three modes have entries of their own for creating a match, dealing its roster, taking a setup and applying a move, and use those two entries' `acknowledgePass` to take the handoff. The calls that end a match without a capture, `offerDraw`, `acceptDraw`, `declineDraw` and `resignMatch`, take a match of any mode and are exported by the same two entries (see [End a match by resigning or by agreement](#end-a-match-by-resigning-or-by-agreement)).
+The **generic match calls**, `createMatch(mode, size?)`, `rosterForSetup`, `submitSetup`, `acknowledgePass` and `playMove`, take a match of any mode, and are exported by `/stratego-lite` and `/gunjin-shogi`. The other three modes have entries of their own for creating a match, dealing its roster, taking a setup and applying a move, and use those two entries' `acknowledgePass` to take the handoff. The calls that end a match without a capture, `offerDraw`, `acceptDraw`, `declineDraw` and `resignMatch`, take a match of any mode and are exported by the same two entries (see [End a match by resigning or by agreement](#end-a-match-by-resigning-or-by-agreement--投了や合意で対局を終える)).
 
-**共通の対局関数**である `createMatch(mode, size?)`、`rosterForSetup`、`submitSetup`、`acknowledgePass`、`playMove` は、どのゲームの対局にも使えます。`/stratego-lite` と `/gunjin-shogi` から公開しています。残りの3ゲームには、対局を作り、駒一覧を取得し、配置を確定して、移動を反映する専用のエントリーポイントがあります。端末を受け取ったことの確認には、前述の二つのエントリーポイントの `acknowledgePass` を使います。駒を取る決着を待たずに対局を終えるための関数 `offerDraw`、`acceptDraw`、`declineDraw`、`resignMatch` も、どのゲームにも使え、同じ二つのエントリーポイントから公開しています（[投了や合意で対局を終える](#end-a-match-by-resigning-or-by-agreement)を参照してください）。
+**共通の対局関数**である `createMatch(mode, size?)`、`rosterForSetup`、`submitSetup`、`acknowledgePass`、`playMove` は、どのゲームの対局にも使えます。`/stratego-lite` と `/gunjin-shogi` から公開しています。残りの3ゲームには、対局を作り、駒一覧を取得し、配置を確定して、移動を反映する専用のエントリーポイントがあります。端末を受け取ったことの確認には、前述の二つのエントリーポイントの `acknowledgePass` を使います。駒を取る決着を待たずに対局を終えるための関数 `offerDraw`、`acceptDraw`、`declineDraw`、`resignMatch` も、どのゲームにも使え、同じ二つのエントリーポイントから公開しています（[投了や合意で対局を終える](#end-a-match-by-resigning-or-by-agreement--投了や合意で対局を終える)を参照してください）。
 
 ### The calls to learn first / まず覚える関数
 
@@ -734,34 +734,56 @@ serialization is for private host storage, not encrypted storage or a
 network protocol. This package provides no matchmaking, account system, or
 remote transport.
 
+ブラウザープレイヤーは、1台の端末を交代で使うためのもので、オンラインサービスではありません。エンジンの完全な対局データには、双方の非公開の階級が入っています。`PlayerView`、`PublicPosition`、公開棋譜では、ゲームごとのルールに従って階級を隠します。隠し旗取りの戦闘履歴では、戦った両方の駒の階級をあえて公開します。ホスト用の保存形式はホスト内での非公開の保存に使うもので、暗号化された保存方式でも、ネットワークの通信規約でもありません。このパッケージには、対戦相手を探す機能、アカウントの仕組み、離れた端末との通信機能はありません。
+
 ## Accessibility / アクセシビリティ
 
 What the package does, and where it stops.
 
+このパッケージが対応していることと、対応の範囲を紹介します。
+
 - **Every square is a button**, so the board can be played without a pointer: Tab reaches the board, the arrow keys move from square to square, and Enter or Space chooses a piece and then its destination. The board's label says so, and each square says its piece's role (or "Opponent piece" for a hidden one) and, when it is a possible destination, that it is one to choose.
+  **すべてのマスがボタン**なので、ポインターなしで遊べます。Tab で盤に移り、矢印キーでマスを移動し、Enter または Space で駒と移動先を順に選びます。盤のラベルにはこの操作方法があり、各マスのラベルは駒の階級（階級を隠す駒は「相手の駒」）や、移動先として選べるかどうかを伝えます。
 - **The game's state is announced.** The line above the board (whose turn it is, what to do next, how the game ended) is a live status, so a change in it is spoken without moving focus.
+  **対局状況を読み上げます。** 盤の上の行（誰の手番か、次に何をするか、対局がどう終わったか）はライブ領域になっていて、フォーカスを移さなくても変更が読み上げられます。
 - **Focus is visible**: the square that has focus has a 3 px gold outline (`#c4972e`).
+  **フォーカスが見えます。** フォーカスがあるマスは、幅3 pxの金色（`#c4972e`）の枠で囲まれます。
 - **Buttons are at least 2.75 rem high**, and the board and its squares scale with the page, so they can be pressed on a phone.
+  **ボタンは高さが2.75 rem以上あります。** 盤やマスの大きさはページに合わせて変わるので、スマートフォンでも押せます。
 - **Colour is not the only mark.** The two sides are told apart by colour (red and blue) and by their marks: a side's own pieces carry letters or kanji for their role, the other side's are plain discs. A disc is never a role in disguise.
+  **色に加えて印でも見分けられます。** 両者の駒は、赤と青の色や駒の印で区別できます。自分の駒には階級を示す英字や漢字があり、相手の駒は印のない丸い駒です。印のない丸い駒は、特定の階級を示しません。
 - **Nothing moves by itself**: there is no animation and no timer, so a reduced-motion setting changes nothing.
+  **画面上で勝手に動くものはありません。** アニメーションもタイマーもないため、動きを減らす設定にしても変わりません。
 - **Privacy is part of it.** The handoff screen names the player the device goes to and hides the board until that player presses the button, so a person who is looking over a shoulder sees nothing they should not.
+  **非公開の情報を守ります。** 受け渡し画面には端末を渡す相手の名前が出ます。そのプレイヤーがボタンを押すまで盤は隠れるので、肩越しに画面を見ても、見てはいけない情報は見えません。
 - **Not yet.** The handoff panel is a plain panel, not a dialog, so a screen reader is not told that it has appeared. Contrast between a piece's letters and its disc has not been measured on the three materials. Corrections are welcome as [issues](https://github.com/johnmorrisdotca/gunjin/issues).
+  **まだ対応していない点もあります。** 受け渡し画面は通常のパネルなので、ダイアログのように表示されたことをスクリーンリーダーに知らせる機能はありません。3種類の盤の素材で、駒の文字と丸い駒の地色のコントラストはまだ測っていません。訂正は [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。
 
 ## Browser support / 対応ブラウザー
 
 Any current browser with SVG and ES modules: Chrome, Edge, Firefox and Safari, on a phone or a desk. The demo's tests run in Chromium and WebKit at a phone's width and a desk's, on this Mac and in the Linux image CI uses.
 
+SVG と ES モジュールに対応する現行のブラウザーで使えます。スマートフォンでもデスクトップでも、Chrome、Edge、Firefox、Safari が使えます。デモのテストは、この Mac と CI が使う Linux イメージ上で、Chromium と WebKit を使い、スマートフォンとデスクトップの画面幅で実行します。
+
 ## Languages / 言語
 
 The player's words are English, Japanese, Simplified Chinese (`"zh"`) and French (`"fr"`), chosen with the `language` option. Every string and piece name is listed beside its English in [docs/strings-ja.md](docs/strings-ja.md), [docs/strings-zh.md](docs/strings-zh.md) and [docs/strings-fr.md](docs/strings-fr.md); corrections are welcome as issues. The demo page's own chooser is English and Japanese.
+
+プレイヤーの表示言語は、`language` オプションで英語、日本語、中国語（簡体字、`"zh"`）、フランス語（`"fr"`）から選べます。すべての表示文言と駒の名前は、[docs/strings-ja.md](docs/strings-ja.md)、[docs/strings-zh.md](docs/strings-zh.md)、[docs/strings-fr.md](docs/strings-fr.md) で英語と対にして載せています。訂正は issue で歓迎します。デモページ自体の言語切り替えでは、英語と日本語を選べます。
 
 ## Roadmap / 今後の予定
 
 The package is an engine and a same-device player, and the limits above are meant: no accounts, matchmaking or network transport. Nothing else is promised for a date, and nothing in the engine or the player is known to be missing; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/gunjin/issues).
 
+このパッケージはエンジンと、1台の端末で遊ぶためのプレイヤーです。アカウント、対戦相手を探す機能、ネットワーク通信を提供しないのは意図したものです。ほかの機能の提供日を約束しておらず、エンジンやプレイヤーに足りないと分かっている機能もありません。アイデアは [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。
+
 ## Architecture / 仕組み
 
 The five rule modules, shared lifecycle and redacted rendering are explained in the [architecture guide](docs/guides/architecture.md), with the complete source tree and original description preserved there.
+
+[仕組みのガイド](docs/guides/architecture.md)では、5つのルールモジュール、対局の共通の流れ、非公開の情報を除いた描画を説明しています。ソースのディレクトリー構成全体と元の説明も、そこに残しています。
+
+<a name="the-name"></a>
 
 ## The name / 名前について
 
@@ -769,13 +791,19 @@ The five rule modules, shared lifecycle and redacted rendering are explained in 
 the first word of 軍人将棋 (*gunjin shōgi*), "soldier chess", the hidden-rank Japanese army game that gives the
 package its name and one of its five modes. ([Wiktionary: 軍人](https://en.wiktionary.org/wiki/軍人).)
 
+*Gunjin*（軍人）は兵士や軍に属する人を指す日本語です。「ぐんじん」と読み、*gun-ji-n* の3拍で発音します。相手に駒の階級を隠す日本の軍隊を題材にしたゲーム、軍人将棋（*gunjin shōgi*、英語では「soldier chess」）の最初の言葉です。このパッケージの名前は軍人将棋に由来し、軍人将棋は収録する5つのゲームの一つでもあります。（[Wiktionary: 軍人](https://en.wiktionary.org/wiki/軍人)）
+
 ## Where it comes from, and where it is used / 由来と利用例
 
 Gunjin Shogi (軍人将棋) is the Japanese hidden-rank army game that names the package, and the other four modes are in the same family of hidden-rank games: Hasami Shogi, Luzhanqi, Salpakan and Stratego. Their rules are common property, and each mode here is written in its own words and called an adaptation wherever it departs from a traditional ruleset. The sources are listed under References in [docs/RULES.md](docs/RULES.md).
 
+パッケージ名のもとになった軍人将棋は、駒の階級を隠す日本の軍隊を題材にしたゲームです。ほかの4つも、挟み将棋、陸戦棋、Salpakan、Stratego をもとにした、同じく階級を隠すゲームです。もとのルールはみんなのもので、ここでは各ゲームのルールを独自の言葉で書き、従来のルールと異なるものはアレンジと呼んでいます。出典は [docs/RULES.md](docs/RULES.md) の References にまとめています。
+
 ### Used by / 利用例
 
 Nothing outside the package's own demo is listed yet. Using Gunjin in something? Open an *Add my project* issue and we will add you.
+
+パッケージのデモ以外に、まだ掲載されている利用例はありません。Gunjin を使っているプロジェクトがあれば、*Add my project* の issue を作ってください。利用例に追加します。
 
 ### The family / ファミリー
 
@@ -869,16 +897,24 @@ Playwright では Chromium でデスクトップとスマートフォン、WebKi
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the project conventions and checks.
 
+プロジェクトの決まりごとやチェック方法は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
 ## Contributing / 貢献
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/gunjin/issues). Please read
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security concern privately,
 follow [SECURITY.md](SECURITY.md).
 
+不具合の報告やプルリクエストは [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) と[行動規範](CODE_OF_CONDUCT.md)をお読みください。セキュリティ上の問題を非公開で報告するには、[SECURITY.md](SECURITY.md) の手順に従ってください。
+
 ## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md), newest first, in the Keep a Changelog form, with the date of each, and the version follows semantic versioning. The releases are also on the [releases page](https://github.com/johnmorrisdotca/gunjin/releases), each with the tarball that npm publishes.
 
+[CHANGELOG.md](./CHANGELOG.md) には、すべてのリリースを Keep a Changelog 形式で、新しい順に日付とともに載せています。バージョン番号はセマンティックバージョニングに従います。[リリースページ](https://github.com/johnmorrisdotca/gunjin/releases)にも各リリースがあり、それぞれにパッケージレジストリーで公開される tarball が付いています。
+
 ## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The code, the documentation and the pictures in this README are under the same licence. The five rule sets are written in the package's own words; the traditional games they adapt, and the sources for each, are named in [docs/RULES.md](docs/RULES.md). The package ships no art, sound or data under another licence.
+
+ライセンスは [MIT](./LICENSE) です。著作権者は上記のとおりです。コード、ドキュメント、この README の画像には同じライセンスが適用されます。5つのゲームのルールは、このパッケージ独自の言葉で書いています。もとになった従来のゲームとそれぞれの出典は [docs/RULES.md](docs/RULES.md) に載せています。別のライセンスの画像、音声、データはパッケージに含まれません。

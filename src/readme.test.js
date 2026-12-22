@@ -77,6 +77,19 @@ describe("the standard's checks catch what they are for", () => {
     expect(faultsFor(`# T\n\n${"word ".repeat(13_000)}\n`).join("\n")).toMatch(/npm shows only the first 65,536/);
   });
 
+  it("keeps the example and API checks under bilingual headings", () => {
+    const faults = faultsFor("# T\n\n## Examples / 使用例\n\n### A sample / 例\n\n## API / API リファレンス\n").join("\n");
+    expect(faults).toMatch(/"## Examples" has 0 code blocks/);
+    expect(faults).toMatch(/"## API" does not link the full reference/);
+  });
+
+  it("lets a bilingual README use the full publishing limit", () => {
+    const heading = "# T\n\n## Licence / ライセンス\n\n";
+    const readme = heading.padEnd(65_536, "文");
+    expect(faultsFor(readme).join("\n")).not.toMatch(/npm shows only the first 65,536/);
+    expect(faultsFor(`${readme}文`).join("\n")).toMatch(/npm shows only the first 65,536/);
+  });
+
   it("refuses a title or a description without the English job, when docs/site.json names one", () => {
     const named = { ...pkg, description: "Sample サンプル — tiles for JavaScript: things." };
     expect(lintReadme({ readme: "# Sample サンプル — tiles for JavaScript\n", pkg: named, pictures: [], minSubjects: 0, job: "tiles for JavaScript" }).join("\n")).not.toMatch(/job/);
