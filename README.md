@@ -218,9 +218,9 @@ Each picture is a real game, drawn by the package, taken from [the demo](https:/
 
 ## Use it in your project / プロジェクトで使う
 
-Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table under [API](#entry-points--エントリーポイント) says which entry holds which.
+Gunjin is two things, each usable without the other: **the engine** (matches, setups, moves, views and replays, as pure functions over plain values) and **the player** (an SVG board and a pass-the-device screen, in one call). The table under [API](docs/guides/games-and-entry-points.md#entry-points) says which entry holds which.
 
-Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[API](#entry-points--エントリーポイント)の表で確認できます。
+Gunjin の**エンジン**と**プレイヤー**は、それぞれ単独で使えます。エンジンは、対局、配置、移動、表示用データ、棋譜を、通常の値を扱う純粋関数で処理します。プレイヤーは、一度の呼び出しで SVG の盤と端末の受け渡し画面を表示します。どのエントリーポイントに何があるかは、[API](docs/guides/ja/games-and-entry-points.md#エントリーポイント)の表で確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -345,120 +345,6 @@ console.log(red.find((piece) => piece.owner === 1 && piece.x === 0));        // 
 console.log(publicPosition(match).pieces![0]);                               // { owner: 0, x: 0, y: 6, hidden: true }: no role at all
 ```
 
-### A move that is late is refused / 遅れて届いた手は受け付けない
-
-A move names the turn it was made for, so a request that arrives twice, or after the other side has moved, does not change the match. The same goes for a setup (`expectedSetupStep`) and a handoff.
-
-駒を動かすときは、その操作を行った手番を指定します。同じ要求が二度届いたり、相手がすでに指したあとに届いたりしても、対局データは変わりません。配置（`expectedSetupStep`）や端末の受け渡しも同じです。
-
-```ts
-import { createHasamiMatch, hasamiRoster, playHasamiMove, submitHasamiSetup } from "@johnmorrisdotca/gunjin/hasami";
-import { acknowledgePass } from "@johnmorrisdotca/gunjin/gunjin-shogi";
-
-const roster = hasamiRoster(7);
-const homeRow = (player: 0 | 1) => roster.map((kind, x) => ({ kind, x, y: player === 0 ? 6 : 0 }));
-let match = createHasamiMatch({ width: 7, height: 7 });
-match = submitHasamiSetup(match, 0, homeRow(0), match.setupStep);
-match = acknowledgePass(match, 1, match.turn);
-match = submitHasamiSetup(match, 1, homeRow(1), match.setupStep);
-match = acknowledgePass(match, 0, match.turn);
-
-const move = { from: { x: 0, y: 6 }, to: { x: 0, y: 5 }, expectedTurn: match.turn };
-const after = playHasamiMove(match, 0, move);
-try {
-  playHasamiMove(after, 0, move);                        // the same request again, a turn late
-} catch (error) {
-  console.log(error instanceof RangeError);              // true: nothing was changed
-}
-console.log(match.turn, after.turn);                     // the first match is untouched: every call returns a new one
-```
-
-### End a match by resigning or by agreement / 投了や合意で対局を終える
-
-A match need not end on the board. The side to move may resign, which is public and gives the match to the other side, or offer a draw. An offer passes the device to the other side, behind the cover like any handoff, and that side accepts it, declines it or simply moves, which declines it. Every call names the turn it was made for, and a call by the wrong side, for a stale turn or outside play throws a `RangeError` and changes nothing. The four calls take a match of any mode and are exported by `/gunjin-shogi` and `/stratego-lite`.
-
-対局は盤上の決着を待たずに終えられます。手番のプレイヤーが投了すると、そのことが公開され、相手の勝ちになります。引き分けを提案することもできます。提案すると、通常の受け渡しと同じように盤を隠して相手に端末を渡します。相手は提案に同意するか断るかを選べます。そのまま駒を動かしても、断ったことになります。どの呼び出しでも対象の手番を指定します。操作する側が違う場合、古い手番を指定した場合、またはプレイ中でない場合は、`RangeError` が発生し、対局データは変わりません。4つの関数はどのゲームの対局にも使え、`/gunjin-shogi` と `/stratego-lite` から公開しています。
-
-```ts
-import { createHasamiMatch, hasamiRoster, submitHasamiSetup } from "@johnmorrisdotca/gunjin/hasami";
-import { acceptDraw, acknowledgePass, declineDraw, offerDraw, resignMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
-
-const roster = hasamiRoster(7);
-const homeRow = (player: 0 | 1) => roster.map((kind, x) => ({ kind, x, y: player === 0 ? 6 : 0 }));
-let match = createHasamiMatch({ width: 7, height: 7 });
-match = submitHasamiSetup(match, 0, homeRow(0), match.setupStep);
-match = acknowledgePass(match, 1, match.turn);
-match = submitHasamiSetup(match, 1, homeRow(1), match.setupStep);
-match = acknowledgePass(match, 0, match.turn);                      // red to move
-
-let offered = offerDraw(match, 0, match.turn);                      // red offers a draw
-console.log(offered.phase, offered.currentPlayer, offered.drawOffer);
-let asked = acknowledgePass(offered, 1, offered.turn);              // blue has the device and sees the offer
-asked = declineDraw(asked, 1, asked.turn);                          // blue declines, and still has the move
-console.log(asked.phase, asked.currentPlayer, asked.drawOffer);
-
-offered = offerDraw(match, 0, match.turn);
-const drawn = acceptDraw(acknowledgePass(offered, 1, offered.turn), 1, offered.turn);
-console.log(drawn.phase, drawn.result);                             // agreed: no winner
-
-const resigned = resignMatch(match, 0, match.turn);                 // red resigns instead
-console.log(resigned.phase, resigned.result);
-```
-
-```text
-pass 1 0
-play 1 undefined
-finished { winner: null, reason: 'agreed-draw' }
-finished { winner: 1, reason: 'resigned' }
-```
-
-### Save the game for a host, and for everybody / ホスト用と公開用の記録を保存する
-
-Two records are kept, and they are not alike. The **trusted** record holds both sides' ranks, and is only for the code that runs the match. The **public replay** holds no rank the rules keep hidden, and can be shown to anybody; it cannot resume a match.
-
-用途の異なる2種類の記録を残します。**ホスト用の記録**には双方の駒の階級が入り、対局を動かすコードだけが使います。**公開棋譜**にはルール上隠す階級が入らないため、誰にでも見せられます。公開棋譜から対局を再開することはできません。
-
-```ts
-import { createHasamiMatch, hasamiRoster, submitHasamiSetup } from "@johnmorrisdotca/gunjin/hasami";
-import { decodeTrustedMatch, encodeTrustedMatch } from "@johnmorrisdotca/gunjin/trusted";
-import { decodePublicReplay, encodePublicReplay } from "@johnmorrisdotca/gunjin";
-
-const roster = hasamiRoster(9);
-let match = createHasamiMatch({ width: 9, height: 9 });
-match = submitHasamiSetup(match, 0, roster.map((kind, x) => ({ kind, x, y: 8 })), match.setupStep);
-
-const kept = encodeTrustedMatch(match);                    // JSON with every role in it: a database column on the host, never a browser
-console.log(JSON.stringify(decodeTrustedMatch(kept)) === JSON.stringify(match)); // true
-
-const shared = encodePublicReplay(match);                  // JSON with no roles: safe to hand to anybody
-console.log(shared.includes("leader"), decodePublicReplay(shared)?.mode);        // false hidden-hasami
-console.log(decodePublicReplay("not a replay"));           // null: a record that is not a replay is refused, never half read
-```
-
-### The five games, side by side / 5つのゲームを比べる
-
-Every mode makes a match the same way, and the generic calls (`createMatch(mode)`, `rosterForSetup(match, player)`) take any of them.
-
-どのゲームも同じ方法で対局を作れます。共通の関数（`createMatch(mode)`、`rosterForSetup(match, player)`）は、どのゲームにも使えます。
-
-```ts
-import { createMatch, rosterForSetup } from "@johnmorrisdotca/gunjin/gunjin-shogi";
-import { modeName } from "@johnmorrisdotca/gunjin";
-
-for (const mode of ["hidden-hasami", "luzhanqi-mini", "salpakan", "stratego-lite", "gunjin-shogi"] as const) {
-  const match = createMatch(mode);
-  console.log(`${modeName("en", mode).padEnd(26)} ${match.width}×${match.height}  ${rosterForSetup(match, 0).length} pieces a side`);
-}
-```
-
-```text
-Hidden Hasami              9×9  9 pieces a side
-Luzhanqi Mini              7×8  14 pieces a side
-Salpakan Classic           9×8  21 pieces a side
-Hidden Capture Flag        10×10  40 pieces a side
-Gunjin Shogi · Club Rules  9×9  31 pieces a side
-```
-
 ### Who wins a fight / 戦闘の勝敗
 
 Capture Flag and Gunjin Shogi each export their battle table as a pure function: the attacker's rank, the defender's, and who is removed (`"attacker"`, `"defender"` or `"both"`).
@@ -511,137 +397,18 @@ writeFileSync(file, drawGunjinBoard(view, { material: "wood" }));
 console.log("wrote", file.endsWith(".svg"));
 ```
 
-### Where the camps and headquarters are / 安全地帯と司令部の位置
+## Guides / ガイド
 
-Three modes mark squares on the board: Luzhanqi Mini has camps and headquarters, Gunjin Shogi has headquarters, and Hidden Capture Flag has two 2×2 lakes that no piece may enter or cross. They are public, so `boardFeatures` needs no match, and `drawGunjinBoard` and the player draw them for you.
+The longer sections are in these guides.
 
-3つのゲームには、盤上に特別なマスがあります。陸戦棋ミニには安全地帯と司令部、軍人将棋には司令部、隠し旗取りには駒が入ることも通り抜けることもできない2×2の湖が二つあります。これらは公開情報なので、`boardFeatures` に対局データを渡す必要はありません。`drawGunjinBoard` とプレイヤーはこれらのマスも描きます。
+くわしい説明は、次のガイドにあります。
 
-```ts
-import { boardFeatures } from "@johnmorrisdotca/gunjin/views";
-
-const luzhanqi = boardFeatures("luzhanqi-mini", 7, 8);
-console.log(luzhanqi.camps.length, luzhanqi.headquarters.length);   // 4 4
-console.log(boardFeatures("gunjin-shogi", 9, 9).headquarters);      // four headquarters, two on each back row
-console.log(boardFeatures("stratego-lite", 10, 10).lakes.length);   // 8 squares: two lakes of four
-console.log(boardFeatures("salpakan", 9, 8));                       // { camps: [], headquarters: [], lakes: [] }
-```
-
-### A host that keeps the secret / 非公開の情報を守るホスト
-
-This is the shape of a server route or a worker that runs matches for two devices: it keeps the trusted record, applies each request through the engine, and answers with the one player's own view. After a move the board stays covered, for both sides, until the other player says the device has arrived.
-
-2台の端末で対局を進めるサーバーのルートやワーカーは、次のように書けます。ホスト用の記録を持ち、要求を一つずつエンジンで反映し、応答には要求したプレイヤーに見せてよい情報だけを返します。駒が動いたあとは、相手が端末を受け取ったと知らせるまで、どちらにも盤は表示されません。
-
-```ts
-import { createHasamiMatch, hasamiRoster, playHasamiMove, submitHasamiSetup } from "@johnmorrisdotca/gunjin/hasami";
-import { acknowledgePass } from "@johnmorrisdotca/gunjin/gunjin-shogi";
-import { decodeTrustedMatch, encodeTrustedMatch } from "@johnmorrisdotca/gunjin/trusted";
-import { viewForPlayer } from "@johnmorrisdotca/gunjin/views";
-import type { MoveAction, Player, PlayerView } from "@johnmorrisdotca/gunjin";
-
-type Answer = { record: string; view: PlayerView };
-
-/** A move: read the record, apply it (this throws on a stale turn or an illegal move), keep the new record, answer with the mover's view. */
-function handleMove(record: string, player: Player, action: MoveAction): Answer {
-  const match = decodeTrustedMatch(record);
-  if (match === null) throw new Error("the record is not a match");
-  const next = playHasamiMove(match, player, action);
-  return { record: encodeTrustedMatch(next), view: viewForPlayer(next, player) };
-}
-
-/** The other player has the device: uncover the board for them, and only for them. */
-function handleReady(record: string, player: Player): Answer {
-  const match = decodeTrustedMatch(record);
-  if (match === null) throw new Error("the record is not a match");
-  const next = acknowledgePass(match, player, match.turn);
-  return { record: encodeTrustedMatch(next), view: viewForPlayer(next, player) };
-}
-
-const roster = hasamiRoster(7);
-const homeRow = (player: 0 | 1) => roster.map((kind, x) => ({ kind, x, y: player === 0 ? 6 : 0 }));
-let match = createHasamiMatch({ width: 7, height: 7 });
-match = submitHasamiSetup(match, 0, homeRow(0), match.setupStep);
-match = acknowledgePass(match, 1, match.turn);
-match = submitHasamiSetup(match, 1, homeRow(1), match.setupStep);
-match = acknowledgePass(match, 0, match.turn);
-
-const moved = handleMove(encodeTrustedMatch(match), 0, { from: { x: 0, y: 6 }, to: { x: 0, y: 5 }, expectedTurn: match.turn });
-console.log(moved.view.phase, moved.view.pieces);                 // pass null: the board stays covered
-const ready = handleReady(moved.record, 1);
-const blue = ready.view.pieces!;
-console.log(blue.filter((piece) => piece.owner === 1 && piece.kind !== null).length);  // 7: blue's own pieces, with roles
-console.log(blue.filter((piece) => piece.owner === 0 && piece.kind === null).length);  // 7: red's, with none
-```
-
-### Words in four languages / 4つの言語の表示文言
-
-Names, roles and the words of the player come in English, Japanese, Simplified Chinese and French, and are plain functions, so a screen of your own can use them.
-
-名前、駒の階級、プレイヤーの表示文言は、英語、日本語、中国語（簡体字）、フランス語に対応しています。通常の関数で取り出せるので、独自の画面でも使えます。
-
-```ts
-import { modeName, playerName, roleName, words } from "@johnmorrisdotca/gunjin";
-
-console.log(modeName("ja", "gunjin-shogi"));        // 軍人将棋・将棋部ルール
-console.log(roleName("en", "lieutenant-colonel"));  // the piece's name, for a label
-console.log(playerName("ja", 1));                   // the second side's name
-console.log(words("en").title, "/", words("ja").title);
-```
-
-### Take the board's colours from the page / ページの色を取り入れる
-
-The player's text, buttons and handoff panel take their colours from the page's `--kz-ink` and `--kz-paper` custom properties when the page sets them, so one rule on a parent changes both. The board's material is an option instead (`ivory`, `wood`, `slate`).
-
-ページでカスタムプロパティ `--kz-ink` と `--kz-paper` を設定すると、プレイヤーの文字、ボタン、受け渡し画面にその色が反映されます。親要素に一つのルールを書けば、両方の色が変わります。盤の素材はオプション（`ivory`、`wood`、`slate`）で指定します。
-
-```css
-#game {
-  --kz-ink: #1f2320;
-  --kz-paper: #fbf8f1;
-}
-```
-
-### Watch the match from the page / ページから対局の変化を知る
-
-`onChange` hands over the public position after each change and `onFinish` the result. Neither carries a role, so both are safe to send to a server or a spectator's screen.
-
-変更のたびに `onChange` に公開盤面が渡され、対局が終わると `onFinish` に結果が渡されます。どちらにも駒の階級が入らないので、サーバーや観戦画面に送れます。
-
-```ts no-run
-import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
-import { mountGunjin } from "@johnmorrisdotca/gunjin/play";
-
-const game = mountGunjin(document.querySelector<HTMLElement>("#game")!, createMatch("gunjin-shogi"), {
-  language: "ja",
-  material: "slate",
-  pieceStyle: "tiles",
-  onChange: (position) => console.log(position.phase, position.turn),     // no roles in it
-  onFinish: ({ winner, reason }) => console.log(winner, reason),          // 0, 1 or null for a draw
-});
-
-game.set({ material: "wood" });          // a look changes at once, without a new match
-const record = game.replay();            // the public replay, as JSON: no roles
-game.destroy();                          // when the page removes the game
-```
-
-## The five games / 5つのゲーム
-
-All five share one match lifecycle (`setup`, `pass`, `play`, `finished`), one view and one replay, and differ in their boards, their pieces and how a side wins. The full rules, with the places each one departs from a traditional game, are in [docs/RULES.md](docs/RULES.md).
-
-5つのゲームは、対局の流れ（`setup`、`pass`、`play`、`finished`）、表示用データ、棋譜の形式が共通で、盤と駒、勝ち方が異なります。詳しいルールと、従来のゲームと異なる点は [docs/RULES.md](docs/RULES.md) にあります。
-
-| Game / ゲーム | Mode key / モードキー | Board / 盤 | A side's pieces / 片側の駒 | How a side wins / 勝ち方 |
-| --- | --- | --- | --- | --- |
-| Hidden Hasami | `hidden-hasami` | 7×7 or 9×9<br>7×7または9×9 | one leader and six or eight guards, all moving alike<br>指揮官1枚と護衛6枚または8枚で、動き方はすべて同じです。 | capture the leader, leave the other side one stone or no legal move<br>指揮官を取るか、相手の駒を残り1枚にするか、相手にルール上可能な手がなくなると勝ちです。 |
-| Luzhanqi Mini | `luzhanqi-mini` | 7×8, with four camps and two headquarters a side<br>7×8で、安全地帯が4か所、司令部が両側に2か所ずつあります。 | 14: commander, two officers, three soldiers, three engineers, two bombs, two mines, a flag<br>14枚です。司令官1枚、将校2枚、兵士3枚、工兵3枚、爆弾2枚、地雷2枚、軍旗1枚です。 | capture the flag, or leave the opponent no mobile piece<br>軍旗を取るか、相手に動ける駒がなくなると勝ちです。 |
-| Salpakan Classic | `salpakan` | 9×8 | 21: from five stars to second lieutenant, a sergeant, six privates, two spies and a flag<br>21枚です。五つ星から少尉までの駒と、軍曹1枚、兵6枚、スパイ2枚、軍旗1枚です。 | capture the flag, or carry your own flag to the far row and survive the reply<br>相手の軍旗を取るか、自分の軍旗を敵陣の最奥まで進めて、相手の次の一手を耐え抜くと勝ちです。 |
-| Hidden Capture Flag | `stratego-lite` | 10×10, with two 2×2 lakes<br>10×10で、2×2の湖が二つあります。 | 40: the original roster, marshal to flag, with six bombs<br>元のゲームと同じ40枚です。元帥から軍旗までの駒があり、爆弾は6枚です。 | take the flag, or leave the opponent no move<br>軍旗を取るか、相手に指せる手がなくなると勝ちです。 |
-| Gunjin Shogi · Club Rules | `gunjin-shogi` | 9×9, with four headquarters<br>9×9で、司令部が4か所あります。 | 31: general to flag, with aircraft, tanks, engineers and mines<br>大将から軍旗までの31枚で、飛行機、戦車、工兵、地雷も含みます。 | capture the flag, or enter a headquarters with a piece that may<br>軍旗を取るか、司令部に入れる駒を司令部に進めると勝ちです。 |
-
-What is hidden differs too. In four of the games a battle tells the other side nothing but the result. In Hidden Capture Flag a battle reveals both ranks in the public record, the way the traditional game does, and nothing else is revealed.
-
-隠す情報もゲームによって異なります。4つのゲームでは、戦闘で相手に伝わるのは結果だけです。隠し旗取りでは、従来のゲームと同じように、戦闘した両方の駒の階級が公開記録に載ります。それ以外の情報は公開されません。
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Match recipes](docs/guides/match-recipes.md)<br>[対局の使用例](docs/guides/ja/match-recipes.md) | Late moves, endings, saved games and a host that keeps the secret.<br>遅れて届いた手、対局の終了、保存、非公開の情報を守るホストの例です。 |
+| [Board and display recipes](docs/guides/board-recipes.md)<br>[盤と表示の使用例](docs/guides/ja/board-recipes.md) | Compare the games, find the camps, and use the words, colours and events.<br>ゲームの比較、安全地帯と司令部の位置、表示する言葉、色、対局の変化を知る方法の例です。 |
+| [Games and entry points](docs/guides/games-and-entry-points.md)<br>[ゲームと API の一覧](docs/guides/ja/games-and-entry-points.md) | The five games, the entry points and the calls to learn first.<br>5つのゲーム、エントリーポイント、まず覚える関数をまとめています。 |
+| [Theming and accessibility](docs/guides/theming-and-accessibility.md)<br>[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md) | Change how the player looks, and see how to use it with a keyboard or a screen reader.<br>プレイヤーの見た目の変え方と、キーボードやスクリーンリーダーでの使い方を説明します。 |
 
 ## API / API リファレンス
 
@@ -653,76 +420,11 @@ The [API reference](https://johnmorrisdotca.github.io/gunjin/api.html) lists eve
 
 [API リファレンス](https://johnmorrisdotca.github.io/gunjin/api.html)には、各エントリーポイントが公開するすべての項目を、シグネチャとドキュメントコメント付きで載せています。`pnpm site` でソースから作るため、コードの変更に追いつかなくなることはありません。[docs/API.md](docs/API.md) にも同じ情報があります。
 
-### Entry points / エントリーポイント
-
-Each concern is an entry of its own, so a page loads only what it uses.
-
-機能ごとにエントリーポイントが分かれているので、ページは使う機能だけを読み込めます。
-
-| Import / 読み込み先 | Use / 用途 |
-| --- | --- |
-| `@johnmorrisdotca/gunjin` | Redacted views, public replay, shared types, drawing and styling exports<br>非公開の情報を除いた表示用データ、公開棋譜、共通の型、描画やスタイルの機能を公開します。 |
-| `@johnmorrisdotca/gunjin/hasami` | Hidden Hasami match creation, roster, setup and moves<br>隠し挟み将棋の対局の作成、駒一覧、配置、移動を扱います。 |
-| `@johnmorrisdotca/gunjin/luzhanqi-mini` | Luzhanqi Mini match creation, roster, setup and moves<br>陸戦棋ミニの対局の作成、駒一覧、配置、移動を扱います。 |
-| `@johnmorrisdotca/gunjin/salpakan` | Salpakan Classic match creation, roster, setup and moves<br>サルパカン・クラシックの対局の作成、駒一覧、配置、移動を扱います。 |
-| `@johnmorrisdotca/gunjin/stratego-lite` | Hidden Capture Flag: the generic match calls, resigning and draws, its rules and its battle table<br>隠し旗取りのエントリーポイントです。共通の対局関数、投了と引き分けの関数、このゲームのルールと戦闘の勝敗表を提供します。 |
-| `@johnmorrisdotca/gunjin/gunjin-shogi` | Gunjin Shogi: the generic match calls, resigning and draws, its rules and its battle table<br>軍人将棋のエントリーポイントです。共通の対局関数、投了と引き分けの関数、このゲームのルールと戦闘の勝敗表を提供します。 |
-| `@johnmorrisdotca/gunjin/trusted` | Full-match serialization for trusted host code: `encodeTrustedMatch` and `decodeTrustedMatch`<br>信頼できるホスト側のコードで、完全な対局データを保存用の形式に変換したり元に戻したりする `encodeTrustedMatch` と `decodeTrustedMatch` です。 |
-| `@johnmorrisdotca/gunjin/views` | Player and spectator redaction, legal move coordinates, board features (camps, headquarters, lakes)<br>非公開の情報を除いたプレイヤーや観戦者向けの表示用データ、ルール上移動できるマスの座標、盤の地形（安全地帯、司令部、湖）を扱います。 |
-| `@johnmorrisdotca/gunjin/draw` | SVG board drawing<br>盤を SVG で描きます。 |
-| `@johnmorrisdotca/gunjin/play` | Pass-the-device browser player<br>端末を受け渡しながら遊べるブラウザープレイヤーです。 |
-
-The **generic match calls**, `createMatch(mode, size?)`, `rosterForSetup`, `submitSetup`, `acknowledgePass` and `playMove`, take a match of any mode, and are exported by `/stratego-lite` and `/gunjin-shogi`. The other three modes have entries of their own for creating a match, dealing its roster, taking a setup and applying a move, and use those two entries' `acknowledgePass` to take the handoff. The calls that end a match without a capture, `offerDraw`, `acceptDraw`, `declineDraw` and `resignMatch`, take a match of any mode and are exported by the same two entries (see [End a match by resigning or by agreement](#end-a-match-by-resigning-or-by-agreement--投了や合意で対局を終える)).
-
-**共通の対局関数**である `createMatch(mode, size?)`、`rosterForSetup`、`submitSetup`、`acknowledgePass`、`playMove` は、どのゲームの対局にも使えます。`/stratego-lite` と `/gunjin-shogi` から公開しています。残りの3ゲームには、対局を作り、駒一覧を取得し、配置を確定して、移動を反映する専用のエントリーポイントがあります。端末を受け取ったことの確認には、前述の二つのエントリーポイントの `acknowledgePass` を使います。駒を取る決着を待たずに対局を終えるための関数 `offerDraw`、`acceptDraw`、`declineDraw`、`resignMatch` も、どのゲームにも使え、同じ二つのエントリーポイントから公開しています（[投了や合意で対局を終える](#end-a-match-by-resigning-or-by-agreement--投了や合意で対局を終える)を参照してください）。
-
-### The calls to learn first / まず覚える関数
-
-| Function / 関数 | Purpose / 役割 |
-| --- | --- |
-| `createHasamiMatch(size?)`, `createLuzhanqiMiniMatch()`, `createSalpakanMatch()` | Create mode-specific matches<br>ゲームごとに対局を作ります。 |
-| `createMatch(mode, size?)` | Create any supported match from the generic entry points<br>共通のエントリーポイントから、対応しているどのゲームの対局でも作れます。 |
-| `rosterForSetup(match, player)` and mode roster functions<br>`rosterForSetup(match, player)` とゲームごとの駒一覧を返す関数 | Read the current player's piece roster<br>現在のプレイヤーの駒一覧を取得します。 |
-| `submitSetup(match, player, placements, expectedSetupStep)` | Validate and submit a private setup immutably<br>非公開の配置を検証し、元の対局データを書き換えずに確定します。 |
-| `playMove(match, player, { from, to, expectedTurn })` | Validate and apply a move immutably<br>移動がルールに合うかを確かめ、元の対局データを書き換えずに反映します。 |
-| `resignMatch(match, player, expectedTurn)`, `offerDraw`, `acceptDraw`, `declineDraw` | End a match by resignation, or by agreement<br>投了や合意で対局を終えます。 |
-| `viewForPlayer(match, player)`, `publicPosition(match)` | Return role-redacted views<br>見せてはいけない階級を除いた表示用データを返します。 |
-| `publicReplay(match)`, `encodePublicReplay(match)`, `decodePublicReplay(json)` | Create, encode, and validate role-safe replay records<br>非公開の階級を含まない棋譜を作り、保存用の形式に変換し、検証します。 |
-| `drawGunjinBoard(view, options?)`, `mountGunjin(element, match, options?)` | Draw SVG or mount the local player<br>SVG を描くか、同じ端末で遊ぶためのプレイヤーを要素に取り付けます。 |
-
-Calls that make or change a full match belong in trusted host code. Never
-send a full `AuthoritativeMatch` or trusted serialization to an opponent.
-The local browser player is intended for casual, same-device hotseat play;
-a person with access to the browser process can inspect its memory.
-
-完全な対局データを作成・変更する関数は、信頼できるホスト側のコードで呼び出してください。完全な `AuthoritativeMatch` やホスト用の保存データを対戦相手に送ってはいけません。ブラウザープレイヤーは、1台の端末を交代で使って気軽に遊ぶためのものです。ブラウザーのプロセスにアクセスできる人は、メモリーの中身を調べられます。
-
 ## Theming / 見た目の設定
 
-`mountGunjin(element, match, options?)` accepts:
+The player's look, and how to change it, is in [Theming and accessibility](docs/guides/theming-and-accessibility.md).
 
-`mountGunjin(element, match, options?)` には次のオプションを渡せます。
-
-| Option / オプション | Values / 値 | Purpose / 役割 |
-| --- | --- | --- |
-| `language` | `"en"`, `"ja"`, `"zh"` | Interface language<br>画面に表示する言語を選びます。 |
-| `material` | `"ivory"`, `"wood"`, `"slate"` | Board palette<br>盤の配色を選びます。 |
-| `pieceStyle` | `"ink"`, `"tiles"` | Circular or square piece marks<br>駒の印を丸型か四角型から選びます。 |
-| `onChange` | `(position: PublicPosition) => void` | Receive redacted public position updates<br>非公開の情報を除いた公開盤面の更新を受け取ります。 |
-| `onFinish` | `(result: { winner: Player \| null; reason: string }) => void` | Receive a finished result<br>対局が終わったときに結果を受け取ります。 |
-
-The returned handle provides `view()`, `replay()`, `set(options)`, and
-`destroy()`. `drawGunjinBoard(view, options?)` returns SVG text and accepts
-`language`, `material`, `pieceStyle`, `selected`, `targets`, and setup `draft`
-options. See [docs/API.md](docs/API.md) for the typed details.
-
-返されたハンドルでは、`view()`、`replay()`、`set(options)`、`destroy()` が使えます。`drawGunjinBoard(view, options?)` は SVG テキストを返し、`language`、`material`、`pieceStyle`、`selected`、`targets`、配置用の `draft` をオプションとして受け取ります。型の詳細は [docs/API.md](docs/API.md) を参照してください。
-
-The player's own styles are scoped under the `.gj-root` class; its text, buttons and handoff panel take
-their colours from the page's `--kz-ink` and `--kz-paper` custom properties when the page
-sets them, so one line of CSS on a parent changes both.
-
-プレイヤーのスタイルは `.gj-root` クラスの内側だけに適用されます。ページでカスタムプロパティ `--kz-ink` と `--kz-paper` を設定すると、プレイヤーの文字、ボタン、受け渡し画面にその色が反映されます。親要素に CSS を1行書けば、両方の色が変わります。
+プレイヤーの見た目とその変え方は、[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md)で説明しています。
 
 ## Limits / 制限
 
@@ -738,26 +440,9 @@ remote transport.
 
 ## Accessibility / アクセシビリティ
 
-What the package does, and where it stops.
+Keyboard and screen reader support is in [Theming and accessibility](docs/guides/theming-and-accessibility.md).
 
-このパッケージが対応していることと、対応の範囲を紹介します。
-
-- **Every square is a button**, so the board can be played without a pointer: Tab reaches the board, the arrow keys move from square to square, and Enter or Space chooses a piece and then its destination. The board's label says so, and each square says its piece's role (or "Opponent piece" for a hidden one) and, when it is a possible destination, that it is one to choose.
-  **すべてのマスがボタン**なので、ポインターなしで遊べます。Tab で盤に移り、矢印キーでマスを移動し、Enter または Space で駒と移動先を順に選びます。盤のラベルにはこの操作方法があり、各マスのラベルは駒の階級（階級を隠す駒は「相手の駒」）や、移動先として選べるかどうかを伝えます。
-- **The game's state is announced.** The line above the board (whose turn it is, what to do next, how the game ended) is a live status, so a change in it is spoken without moving focus.
-  **対局状況を読み上げます。** 盤の上の行（誰の手番か、次に何をするか、対局がどう終わったか）はライブ領域になっていて、フォーカスを移さなくても変更が読み上げられます。
-- **Focus is visible**: the square that has focus has a 3 px gold outline (`#c4972e`).
-  **フォーカスが見えます。** フォーカスがあるマスは、幅3 pxの金色（`#c4972e`）の枠で囲まれます。
-- **Buttons are at least 2.75 rem high**, and the board and its squares scale with the page, so they can be pressed on a phone.
-  **ボタンは高さが2.75 rem以上あります。** 盤やマスの大きさはページに合わせて変わるので、スマートフォンでも押せます。
-- **Colour is not the only mark.** The two sides are told apart by colour (red and blue) and by their marks: a side's own pieces carry letters or kanji for their role, the other side's are plain discs. A disc is never a role in disguise.
-  **色に加えて印でも見分けられます。** 両者の駒は、赤と青の色や駒の印で区別できます。自分の駒には階級を示す英字や漢字があり、相手の駒は印のない丸い駒です。印のない丸い駒は、特定の階級を示しません。
-- **Nothing moves by itself**: there is no animation and no timer, so a reduced-motion setting changes nothing.
-  **画面上で勝手に動くものはありません。** アニメーションもタイマーもないため、動きを減らす設定にしても変わりません。
-- **Privacy is part of it.** The handoff screen names the player the device goes to and hides the board until that player presses the button, so a person who is looking over a shoulder sees nothing they should not.
-  **非公開の情報を守ります。** 受け渡し画面には端末を渡す相手の名前が出ます。そのプレイヤーがボタンを押すまで盤は隠れるので、肩越しに画面を見ても、見てはいけない情報は見えません。
-- **Not yet.** The handoff panel is a plain panel, not a dialog, so a screen reader is not told that it has appeared. Contrast between a piece's letters and its disc has not been measured on the three materials. Corrections are welcome as [issues](https://github.com/johnmorrisdotca/gunjin/issues).
-  **まだ対応していない点もあります。** 受け渡し画面は通常のパネルなので、ダイアログのように表示されたことをスクリーンリーダーに知らせる機能はありません。3種類の盤の素材で、駒の文字と丸い駒の地色のコントラストはまだ測っていません。訂正は [issue](https://github.com/johnmorrisdotca/gunjin/issues) で歓迎します。
+キーボードとスクリーンリーダーへの対応は、[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md)で説明しています。
 
 ## Browser support / 対応ブラウザー
 
