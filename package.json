@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/gunjin",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Gunjin 軍人 — Hidden-rank strategy games: five immutable engines, private setups, player/observer views, redacted replay and accessible English/Japanese pass-the-device play. Zero runtime dependencies.",
   "keywords": [
     "accessibility",
@@ -146,7 +146,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.4.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.10.2",
     "@playwright/test": "^1.63.0",
     "@vitest/coverage-v8": "5.0.3",
     "esbuild": "^0.28.0",
