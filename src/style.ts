@@ -26,4 +26,5 @@ export const GUNJIN_STYLE = `
 .gj-settings{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
 .gj-settings label{display:grid;gap:.25rem}
 .gj-settings select{font:inherit;padding:.45rem;border-radius:.4rem}
+:where(.gj-root) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
