@@ -11,7 +11,10 @@ async function arrange(page, cells) {
 const cellsFrom = (first, count) => Array.from({ length: count }, (_, index) => first + index);
 
 test("desktop private setup matches its screenshot", async ({ page, baseURL }, { project }) => {
-  test.skip(process.platform !== "linux" || project.name !== "chromium-desk", "Baseline is Linux desktop Chromium.");
+  test.skip(
+    process.platform !== "linux" || process.arch !== "x64" || project.name !== "chromium-desk",
+    "Baseline is Linux x64 desktop Chromium.",
+  );
   await servePages(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 1200 });
   await page.goto(baseURL);
@@ -23,7 +26,10 @@ test("desktop private setup matches its screenshot", async ({ page, baseURL }, {
 });
 
 test("phone play with hidden opponent ranks matches its screenshot", async ({ page, baseURL }, { project }) => {
-  test.skip(process.platform !== "linux" || project.name !== "chromium-phone", "Baseline is Linux phone Chromium.");
+  test.skip(
+    process.platform !== "linux" || process.arch !== "x64" || project.name !== "chromium-phone",
+    "Baseline is Linux x64 phone Chromium.",
+  );
   await servePages(page, baseURL);
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(baseURL);
