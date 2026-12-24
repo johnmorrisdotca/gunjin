@@ -27,7 +27,7 @@ A typed, immutable game engine and a private pass-the-device browser player, in 
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/gunjin/main/docs/images/hero-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/gunjin/main/docs/images/hero-desk-light.webp" alt="The demo on a desk: Gunjin's header with its language chooser, five cloth patches and the Help switch, the settings row (game, board size, language, board material, piece style and New game), then a 7×7 Hidden Hasami board on green felt with blue's seven plain discs along the top, the line 'Move one piece. Opponent ranks stay hidden.' above it, and red to move" width="600">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/gunjin/main/docs/images/hero-desk-light.webp" alt="The demo on a desk: Gunjin's header with the Rules, Docs and API links, the language button and the Menu, a line saying what the page is with a Home link, the settings row (game, board size, language, board material, piece style and New game), then a 7×7 Hidden Hasami board on green felt with blue's seven plain discs along the top, the line 'Move one piece. Opponent ranks stay hidden.' above it, and red to move" width="600">
 </picture>
 <br><em>The demo on a desk: a 7×7 Hidden Hasami game, red to move.</em>
 <br><em lang="ja">デスクトップでのデモです。7×7の隠し挟み将棋で、赤の手番です。</em>
@@ -409,6 +409,11 @@ The longer sections are in these guides.
 | [Board and display recipes](docs/guides/board-recipes.md)<br>[盤と表示の使用例](docs/guides/ja/board-recipes.md) | Compare the games, find the camps, and use the words, colours and events.<br>ゲームの比較、安全地帯と司令部の位置、表示する言葉、色、対局の変化を知る方法の例です。 |
 | [Games and entry points](docs/guides/games-and-entry-points.md)<br>[ゲームとエントリーポイント](docs/guides/ja/games-and-entry-points.md) | The five games, the entry points and the calls to learn first.<br>5つのゲーム、エントリーポイント、まず覚える関数をまとめています。 |
 | [Theming and accessibility](docs/guides/theming-and-accessibility.md)<br>[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md) | Change how the player looks, and see how to use it with a keyboard or a screen reader.<br>プレイヤーの見た目の変え方と、キーボードやスクリーンリーダーでの使い方を説明します。 |
+| [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグで使います。 |
+| [Vite and webpack](docs/guides/bundlers.md)<br>[Vite と webpack](docs/guides/ja/bundlers.md) | Install it and mount a game in a bundled project.<br>インストールして、バンドラーを使うプロジェクトにゲームを置きます。 |
+| [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | A game to play, with no code of your own.<br>コードを書かずに、遊べるゲームを置きます。 |
+| [React, Vue, Svelte and Angular](docs/guides/frameworks.md)<br>[React、Vue、Svelte、Angular](docs/guides/ja/frameworks.md) | Mount the player in each framework's component.<br>各フレームワークのコンポーネントに、プレイヤーを置きます。 |
+| [TypeScript and Node](docs/guides/typescript-and-node.md)<br>[TypeScript と Node](docs/guides/ja/typescript-and-node.md) | The types, and the rules on a server.<br>型定義と、サーバーでのルールの使い方です。 |
 
 ## API / API リファレンス
 
@@ -649,6 +654,7 @@ pnpm test:coverage  # Vitest with coverage floors
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
 pnpm docs:check       # typecheck and run API and guide examples
 pnpm docs:site        # build the docs and local search index
+pnpm test:usage     # build and run every way of using the package, as npm packs it
 GUNJIN_TEST_PORT=8526 pnpm test:demo  # Playwright behavior, screenshots and axe
 GUNJIN_TEST_PORT=8526 pnpm test:demo --grep "matches its screenshot" --update-snapshots
 pnpm screenshots:readme  # retake the README's pictures (docs/images) from the built demo, in light and dark

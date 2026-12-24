@@ -1,0 +1,150 @@
+---
+title: React、Vue、Svelte、Angular
+section: how-to
+order: 19
+description: コンポーネントにプレイヤーを置き、コンポーネントと一緒に取り外します。
+---
+
+Gunjin には専用のコンポーネントはありません。`mountGunjin` は渡した要素の中に描画し、戻り値の `destroy` で取り外します。どの例も、コンポーネントが表示されたときに置き、なくなるときに取り外します。
+
+## React
+
+`Game.tsx`
+
+```tsx no-check
+import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
+import { mountGunjin } from "@johnmorrisdotca/gunjin/play";
+import { useEffect, useRef } from "react";
+
+export function Game() {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mounted = mountGunjin(host.current!, createMatch("hidden-hasami", { width: 9, height: 9 }), {
+      language: "en",
+      material: "ivory",
+      pieceStyle: "ink",
+    });
+    return () => mounted.destroy();
+  }, []);
+  return <div ref={host} style={{ maxWidth: 480 }} />;
+}
+```
+
+いつもどおりに画面に置きます。
+
+```tsx no-check
+import { createRoot } from "react-dom/client";
+import { Game } from "./Game";
+
+createRoot(document.getElementById("root")!).render(<Game />);
+```
+
+## Vue
+
+`Game.vue`
+
+```vue no-check
+<script setup lang="ts">
+import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
+import { type GunjinMount, mountGunjin } from "@johnmorrisdotca/gunjin/play";
+import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
+
+const host = useTemplateRef<HTMLDivElement>("host");
+let mounted: GunjinMount | undefined;
+onMounted(() => {
+  mounted = mountGunjin(host.value!, createMatch("hidden-hasami", { width: 9, height: 9 }), {
+    language: "en",
+    material: "ivory",
+    pieceStyle: "ink",
+  });
+});
+onBeforeUnmount(() => mounted?.destroy());
+</script>
+
+<template>
+  <div ref="host" style="max-width: 480px"></div>
+</template>
+```
+
+いつもどおりに画面に置きます。
+
+```ts no-check
+import { createApp } from "vue";
+import Game from "./Game.vue";
+
+createApp(Game).mount("#root");
+```
+
+## Svelte
+
+`Game.svelte`
+
+```svelte no-check
+<script lang="ts">
+  import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
+  import { mountGunjin } from "@johnmorrisdotca/gunjin/play";
+  import { onMount } from "svelte";
+
+  let host: HTMLDivElement;
+  onMount(() => {
+    const mounted = mountGunjin(host, createMatch("hidden-hasami", { width: 9, height: 9 }), {
+      language: "en",
+      material: "ivory",
+      pieceStyle: "ink",
+    });
+    return () => mounted.destroy();
+  });
+</script>
+
+<div bind:this={host} style="max-width: 480px"></div>
+```
+
+いつもどおりに画面に置きます。
+
+```ts no-check
+import { mount } from "svelte";
+import Game from "./Game.svelte";
+
+mount(Game, { target: document.getElementById("root")! });
+```
+
+## Angular
+
+`game.component.ts`
+
+```ts no-check
+import { type AfterViewInit, Component, type ElementRef, type OnDestroy, ViewChild } from "@angular/core";
+import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
+import { type GunjinMount, mountGunjin } from "@johnmorrisdotca/gunjin/play";
+
+@Component({
+  selector: "app-game",
+  standalone: true,
+  template: `<div #host style="max-width: 480px"></div>`,
+})
+export class GameComponent implements AfterViewInit, OnDestroy {
+  @ViewChild("host") host!: ElementRef<HTMLDivElement>;
+  private mounted?: GunjinMount;
+  ngAfterViewInit() {
+    this.mounted = mountGunjin(this.host.nativeElement, createMatch("hidden-hasami", { width: 9, height: 9 }), {
+      language: "en",
+      material: "ivory",
+      pieceStyle: "ink",
+    });
+  }
+  ngOnDestroy() {
+    this.mounted?.destroy();
+  }
+}
+```
+
+いつもどおりに画面に置きます。
+
+```ts no-check
+import "@angular/compiler";
+import { provideZonelessChangeDetection } from "@angular/core";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { GameComponent } from "./game.component";
+
+void bootstrapApplication(GameComponent, { providers: [provideZonelessChangeDetection()] });
+```
