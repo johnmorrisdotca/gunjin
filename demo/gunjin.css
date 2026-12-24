@@ -1,3 +1,7 @@
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
 body {
   margin: 0;
 }
@@ -131,9 +135,20 @@ main {
   color: var(--felt-ink);
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+kazoku-page-header {
+  margin-bottom: 12px;
+}
+
+kazoku-embed-panel {
+  display: block;
+  margin-top: 1rem;
+}
+.embed-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* The embed page: the game and the credit line, inside another site's frame. */
+.embedded main {
+  padding: 0;
 }

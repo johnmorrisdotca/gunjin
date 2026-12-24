@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -126,6 +127,14 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
 export function apiPage({ id, name, icon, api = apiBody() }) {
+  const header = pageHeaderHtml({
+    en: { name: `${name} 軍人`, what: "API reference", description: `Every export of the ${name} package, with its signature and its documentation.` },
+    ja: { name: `軍人 ${name}`, what: "API リファレンス", description: `${name} パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。` },
+  });
+  const credits = pageCreditsHtml(
+    { en: ["Made from the package's own source (MIT)."], ja: ["パッケージのソースから作っています（MIT）。"] },
+    { href: "https://github.com/johnmorrisdotca/gunjin/blob/main/LICENSE" },
+  );
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -137,12 +146,15 @@ export function apiPage({ id, name, icon, api = apiBody() }) {
   <body>
     <main>
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
+      ${header}
       ${api.html}
       ${familyUnreviewed({ id })}
+      ${credits}
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
   </body>
 </html>
