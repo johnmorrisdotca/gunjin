@@ -17,6 +17,7 @@ for (const { name, path, lang, theme, ready } of [
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.locator(ready)).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();

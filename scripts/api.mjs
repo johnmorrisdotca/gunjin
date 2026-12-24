@@ -105,7 +105,7 @@ export const API_WORDS = {
 };
 
 /** The words the demo's own header link to this page needs, for the page that links to it: `pageApi`. */
-export const API_LINK_WORDS = { en: { pageApi: "API" }, ja: { pageApi: "API（英語）" } };
+export const API_LINK_WORDS = { en: { pageApi: "API" }, ja: { pageApi: "API" } };
 
 /** The stylesheet of the reference, written beside the family's own as api.css. It uses the family's variables. */
 export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
@@ -129,7 +129,7 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 export function apiPage({ id, name, icon, api = apiBody() }) {
   const header = pageHeaderHtml({
     en: { name: `${name} 軍人`, what: "API reference", description: `Every export of the ${name} package, with its signature and its documentation.` },
-    ja: { name: `軍人 ${name}`, what: "API リファレンス", description: `${name} パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。` },
+    ja: { name: `軍人 ${name}`, what: "API リファレンス（英語）", description: `${name} パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。` },
   });
   const credits = pageCreditsHtml(
     { en: ["Made from the package's own source (MIT)."], ja: ["パッケージのソースから作っています（MIT）。"] },

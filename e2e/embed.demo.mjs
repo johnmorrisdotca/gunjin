@@ -18,6 +18,17 @@ test("the page says what it is, has a way home and credits its sources", async (
   expect(errors).toEqual([]);
 });
 
+for (const [lang, pitch, rules, all] of [
+  ["en", "Five hidden-rank strategy games for two people sharing one device.", "Rules", "Read the full rules"],
+  ["ja", "一台の端末を二人で使う、階級を隠す五つの対戦ゲームです。", "ルール", "ルールを読む"],
+])
+  test(`the page's first sentence and its rules read right in ${lang}`, async ({ page, baseURL }) => {
+    await open(page, baseURL, `?lang=${lang}`);
+    await expect(page.locator('[data-say="pitch"]')).toHaveText(pitch);
+    await expect(page.locator(".rules summary")).toHaveText(rules);
+    await expect(page.locator(".rules a")).toHaveText(all);
+  });
+
 test("the embed page draws the game its address names, in its language, with the credit line", async ({
   page,
   baseURL,
@@ -28,6 +39,7 @@ test("the embed page draws the game its address names, in its language, with the
   await expect(page.locator(".gj-cell")).toHaveCount(72);
   await expect(page.locator("kazoku-page-credits")).toContainText("Gunjin");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
   expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -60,6 +72,8 @@ test("Put it in your page: the choices reach the code, the picture and the embed
   await panel.getByRole("tab", { name: "iframe" }).click();
   await expect(panel.locator('[part="code"]')).toContainText('width="320"');
   await expect(panel.locator('[part="code"]')).toContainText("embed.html?game=salpakan&amp;");
+  // The frame loads when it comes into view.
+  await panel.locator("iframe").scrollIntoViewIfNeeded();
   await expect(panel.frameLocator("iframe").locator(".gj-cell")).toHaveCount(72);
   expect(errors).toEqual([]);
 });

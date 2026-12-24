@@ -22,30 +22,32 @@
           <button type="button" data-value="gunjin-shogi" aria-pressed="false" data-say="modeGunjinShogi">Gunjin Shogi · Club Rules</button>
         </fieldset>
       </div>
-      <div class="fam-row">
-        <span class="fam-label" id="size-label" data-say="boardSize">Board</span>
-        <fieldset class="fam-seg" id="size" aria-labelledby="size-label">
-          <button type="button" data-value="9" aria-pressed="true">9 × 9</button>
-          <button type="button" data-value="7" aria-pressed="false">7 × 7</button>
-        </fieldset>
-      </div>
-      <div class="fam-row">
-        <span class="fam-label" id="material-label" data-say="material">Board material</span>
-        <fieldset class="fam-seg" id="material" aria-labelledby="material-label">
-          <button type="button" data-value="ivory" aria-pressed="true" data-say="materialIvory">Ivory</button>
-          <button type="button" data-value="wood" aria-pressed="false" data-say="materialWood">Wood</button>
-          <button type="button" data-value="slate" aria-pressed="false" data-say="materialSlate">Slate</button>
-        </fieldset>
-      </div>
-      <div class="fam-row">
-        <span class="fam-label" id="piece-style-label" data-say="pieceStyle">Piece style</span>
-        <fieldset class="fam-seg" id="piece-style" aria-labelledby="piece-style-label">
-          <button type="button" data-value="ink" aria-pressed="true" data-say="pieceInk">Ink</button>
-          <button type="button" data-value="tiles" aria-pressed="false" data-say="pieceTiles">Tiles</button>
-        </fieldset>
-      </div>
-      <div class="fam-row">
-        <button id="new" class="fam-button" type="button" data-primary="true" data-say="newMatch">New game</button>
+      <div class="setup-short">
+        <div class="fam-row">
+          <span class="fam-label" id="size-label" data-say="boardSize">Board</span>
+          <fieldset class="fam-seg" id="size" aria-labelledby="size-label">
+            <button type="button" data-value="9" aria-pressed="true">9 × 9</button>
+            <button type="button" data-value="7" aria-pressed="false">7 × 7</button>
+          </fieldset>
+        </div>
+        <div class="fam-row">
+          <span class="fam-label" id="material-label" data-say="material">Board material</span>
+          <fieldset class="fam-seg" id="material" aria-labelledby="material-label">
+            <button type="button" data-value="ivory" aria-pressed="true" data-say="materialIvory">Ivory</button>
+            <button type="button" data-value="wood" aria-pressed="false" data-say="materialWood">Wood</button>
+            <button type="button" data-value="slate" aria-pressed="false" data-say="materialSlate">Slate</button>
+          </fieldset>
+        </div>
+        <div class="fam-row">
+          <span class="fam-label" id="piece-style-label" data-say="pieceStyle">Piece style</span>
+          <fieldset class="fam-seg" id="piece-style" aria-labelledby="piece-style-label">
+            <button type="button" data-value="ink" aria-pressed="true" data-say="pieceInk">Ink</button>
+            <button type="button" data-value="tiles" aria-pressed="false" data-say="pieceTiles">Tiles</button>
+          </fieldset>
+        </div>
+        <div class="fam-row">
+          <button id="new" class="fam-button" type="button" data-primary="true" data-say="newMatch">New game</button>
+        </div>
       </div>
     </section>
     <section class="panel fam-felt"><div id="player"></div></section>

@@ -58,7 +58,7 @@ const pageLanguage = familyLanguage({
       nameLink: "名前について",
       pageRules: "ルール",
       pageDocs: "ドキュメント",
-      pageApi: "API（英語）",
+      pageApi: "API",
       foot: "一台の端末で一緒に遊べます。",
       family: "ファミリー",
       licence: "MITライセンス",
