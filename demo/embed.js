@@ -15,7 +15,7 @@ const game = choice(
   "hidden-hasami",
 );
 const board = Number(choice("board", ["7", "9"], "9"));
-const title = `${words(language).title}: ${modeName(language, game)}`;
+const title = `${words(language).title}${language === "ja" ? "：" : ": "}${modeName(language, game)}`;
 document.title = title;
 document.getElementById("title").textContent = title;
 

@@ -409,9 +409,9 @@ The longer sections are in these guides.
 | [Board and display recipes](docs/guides/board-recipes.md)<br>[盤と表示の使用例](docs/guides/ja/board-recipes.md) | Compare the games, find the camps, and use the words, colours and events.<br>ゲームの比較、安全地帯と司令部の位置、表示する言葉、色、対局の変化を知る方法の例です。 |
 | [Games and entry points](docs/guides/games-and-entry-points.md)<br>[ゲームとエントリーポイント](docs/guides/ja/games-and-entry-points.md) | The five games, the entry points and the calls to learn first.<br>5つのゲーム、エントリーポイント、まず覚える関数をまとめています。 |
 | [Theming and accessibility](docs/guides/theming-and-accessibility.md)<br>[見た目の設定とアクセシビリティ](docs/guides/ja/theming-and-accessibility.md) | Change how the player looks, and see how to use it with a keyboard or a screen reader.<br>プレイヤーの見た目の変え方と、キーボードやスクリーンリーダーでの使い方を説明します。 |
-| [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグで使います。 |
+| [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
 | [Vite and webpack](docs/guides/bundlers.md)<br>[Vite と webpack](docs/guides/ja/bundlers.md) | Install it and mount a game in a bundled project.<br>インストールして、バンドラーを使うプロジェクトにゲームを置きます。 |
-| [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | A game to play, with no code of your own.<br>コードを書かずに、遊べるゲームを置きます。 |
+| [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | A game to play, with no code of your own.<br>コードを書かずに、ページに遊べるゲームを置きます。 |
 | [React, Vue, Svelte and Angular](docs/guides/frameworks.md)<br>[React、Vue、Svelte、Angular](docs/guides/ja/frameworks.md) | Mount the player in each framework's component.<br>各フレームワークのコンポーネントに、プレイヤーを置きます。 |
 | [TypeScript and Node](docs/guides/typescript-and-node.md)<br>[TypeScript と Node](docs/guides/ja/typescript-and-node.md) | The types, and the rules on a server.<br>型定義と、サーバーでのルールの使い方です。 |
 

@@ -13,7 +13,7 @@ npm install @johnmorrisdotca/gunjin
 
 ## Vite
 
-ページです。
+HTML のページです。
 
 ```html
 <!doctype html>
@@ -47,7 +47,7 @@ mountGunjin(host, createMatch("hidden-hasami", { width: 9, height: 9 }), {
 
 ## webpack
 
-エントリーのファイルです。要素は DOM で作るので、HTML は要りません。
+エントリーファイルです。要素は DOM で作るので、HTML は要りません。
 
 ```js no-check
 import { createMatch } from "@johnmorrisdotca/gunjin/gunjin-shogi";
@@ -59,7 +59,7 @@ document.body.append(host);
 mountGunjin(host, createMatch("hidden-hasami", { width: 9, height: 9 }), { language: "en" });
 ```
 
-設定です。
+設定ファイルです。
 
 ```js no-check
 import { fileURLToPath } from "node:url";

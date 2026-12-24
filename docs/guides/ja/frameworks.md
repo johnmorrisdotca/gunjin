@@ -2,10 +2,10 @@
 title: React、Vue、Svelte、Angular
 section: how-to
 order: 19
-description: コンポーネントにプレイヤーを置き、コンポーネントと一緒に取り外します。
+description: コンポーネントにプレイヤーをマウントし、コンポーネントと一緒に破棄します。
 ---
 
-Gunjin には専用のコンポーネントはありません。`mountGunjin` は渡した要素の中に描画し、戻り値の `destroy` で取り外します。どの例も、コンポーネントが表示されたときに置き、なくなるときに取り外します。
+Gunjin には専用のコンポーネントはありません。`mountGunjin` は渡した要素の中に描画し、戻り値の `destroy` で削除できます。どの例も、コンポーネントが表示されるときにマウントし、コンポーネントがなくなるときに破棄します。
 
 ## React
 
@@ -30,7 +30,7 @@ export function Game() {
 }
 ```
 
-いつもどおりに画面に置きます。
+いつもどおりマウントします。
 
 ```tsx no-check
 import { createRoot } from "react-dom/client";
@@ -66,7 +66,7 @@ onBeforeUnmount(() => mounted?.destroy());
 </template>
 ```
 
-いつもどおりに画面に置きます。
+いつもどおりマウントします。
 
 ```ts no-check
 import { createApp } from "vue";
@@ -99,7 +99,7 @@ createApp(Game).mount("#root");
 <div bind:this={host} style="max-width: 480px"></div>
 ```
 
-いつもどおりに画面に置きます。
+いつもどおりマウントします。
 
 ```ts no-check
 import { mount } from "svelte";
@@ -138,7 +138,7 @@ export class GameComponent implements AfterViewInit, OnDestroy {
 }
 ```
 
-いつもどおりに画面に置きます。
+いつもどおりマウントします。
 
 ```ts no-check
 import "@angular/compiler";

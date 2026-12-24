@@ -5,7 +5,7 @@ order: 20
 description: パッケージの型を使い、DOM のないサーバーでルールを動かします。
 ---
 
-パッケージには TypeScript の型が含まれています。ルールは純粋な関数なので、Node でもブラウザーでも同じように動きます。
+TypeScript の型定義はパッケージに含まれています。ルールは純粋関数なので、Node でもブラウザーでも同じように動きます。
 
 ```ts
 import type { GameMode, PlayerView } from "@johnmorrisdotca/gunjin";
@@ -22,7 +22,7 @@ const wrong: GameMode = "chess";
 console.log(wrong);
 ```
 
-`@ts-expect-error` は、間違った値をコンパイラーが受け付けないことを示しています。
+`@ts-expect-error` は、間違った値をコンパイラーが受け付けないことを示すためのものです。
 
 ## サーバーで使う
 

@@ -24,7 +24,7 @@ test("the embed page draws the game its address names, in its language, with the
 }) => {
   const errors = await open(page, baseURL, "embed.html?game=salpakan&material=wood&pieces=tiles&lang=ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await expect(page.locator("h1")).toHaveText("軍人: サルパカン・クラシック");
+  await expect(page.locator("h1")).toHaveText("軍人：サルパカン・クラシック");
   await expect(page.locator(".gj-cell")).toHaveCount(72);
   await expect(page.locator("kazoku-page-credits")).toContainText("Gunjin");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

@@ -30,20 +30,20 @@ const HEADER = {
   ja: {
     name: "軍人 Gunjin",
     what: "階級を隠す戦略ゲーム",
-    description: "一台の端末を二人で使い、駒の階級を隠して遊ぶ戦略ゲームです。",
+    description: "駒の階級を隠して遊ぶ戦略ボードゲームを、1台の端末で2人で楽しめます。",
   },
 };
 const credits = pageCreditsHtml(
   {
     en: ["Gunjin draws the boards and pieces (MIT). The rules list their sources."],
-    ja: ["盤と駒は Gunjin が描いています（MIT）。出典はルールに載せています。"],
+    ja: ["盤と駒は Gunjin が描いています（MIT）。出典はルール（英語）に載せています。"],
   },
   { href: "https://github.com/johnmorrisdotca/gunjin/blob/main/docs/RULES.md" },
 );
 const embedCredits = pageCreditsHtml(
   {
     en: ["A game from the Gunjin package (MIT)."],
-    ja: ["Gunjin のゲームです（MIT）。"],
+    ja: ["Gunjin パッケージのゲームです（MIT）。"],
   },
   { href: "https://johnmorrisdotca.github.io/gunjin/", embed: true },
 );

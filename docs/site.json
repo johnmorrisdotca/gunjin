@@ -2,7 +2,7 @@
   "job": "Hidden-rank strategy games",
   "pitch": {
     "en": "Play five hidden-rank games, keep setups private, share redacted views and replay, and pass one device between players.",
-    "ja": "階級を隠す5つの対戦ゲームで、配置を非公開に保ち、表示や再生を共有し、1台の端末を交代して遊べます。"
+    "ja": "駒の階級を隠す5つの対戦ゲームです。配置は相手に見せずに行い、公開してよい盤面や棋譜は共有でき、1台の端末を交代で使って遊べます。"
   },
   "name": {
     "en": "Gunjin is the Japanese word 軍人 for a soldier.",
@@ -12,23 +12,23 @@
   "entries": {
     ".": {
       "en": "Views, replay and player",
-      "ja": "表示・再生・プレイヤー"
+      "ja": "表示・棋譜・プレイヤー"
     },
     "./hasami": {
       "en": "Hidden Hasami rules",
-      "ja": "隠し挟み将棋の規則"
+      "ja": "隠し挟み将棋のルール"
     },
     "./luzhanqi-mini": {
       "en": "Luzhanqi Mini rules",
-      "ja": "陸戦棋ミニの規則"
+      "ja": "陸戦棋ミニのルール"
     },
     "./salpakan": {
       "en": "Salpakan rules",
-      "ja": "サルパカンの規則"
+      "ja": "サルパカンのルール"
     },
     "./stratego-lite": {
       "en": "Hidden capture-flag rules",
-      "ja": "隠し旗取りの規則"
+      "ja": "隠し旗取りのルール"
     },
     "./gunjin-shogi": {
       "en": "Gunjin Shogi club rules",
@@ -48,7 +48,7 @@
     },
     "./play": {
       "en": "Native shared-device player",
-      "ja": "標準の同一端末での対戦"
+      "ja": "1台の端末で遊ぶ標準プレイヤー"
     }
   }
 }
