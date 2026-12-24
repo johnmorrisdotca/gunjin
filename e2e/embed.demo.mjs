@@ -56,7 +56,9 @@ test("Put it in your page: the choices reach the code, the picture and the embed
   await expect(panel.locator('[data-choice="board"] [data-value="9"]')).toBeDisabled();
   await expect(panel.locator('[part="code"]')).toContainText('createMatch("salpakan")');
   await expect(panel.locator(".gj-cell")).toHaveCount(72);
+  await panel.locator('[data-choice="size"] [data-value="320"]').click();
   await panel.getByRole("tab", { name: "iframe" }).click();
+  await expect(panel.locator('[part="code"]')).toContainText('width="320"');
   await expect(panel.locator('[part="code"]')).toContainText("embed.html?game=salpakan&amp;");
   await expect(panel.frameLocator("iframe").locator(".gj-cell")).toHaveCount(72);
   expect(errors).toEqual([]);

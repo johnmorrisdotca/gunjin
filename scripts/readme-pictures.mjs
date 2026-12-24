@@ -25,8 +25,8 @@ const GAMES = {
 
 /** Start a game of a mode (at a size, for Hidden Hasami), and wait for its setup screen. */
 async function begin(page, mode, size) {
-  await page.locator("#mode").selectOption(mode);
-  if (size) await page.locator("#size").selectOption(String(size));
+  await page.locator(`#mode [data-value="${mode}"]`).click();
+  if (size) await page.locator(`#size [data-value="${String(size)}"]`).click();
   await page.getByRole("button", { name: /^(New game|新しい対局)$/ }).click();
   await page.waitForSelector("#player .gj-cell");
 }
@@ -115,8 +115,8 @@ await takePictures({
       ready: "#player .gj-cell",
       target: "#player .gj-root",
       async prepare(page) {
-        await page.locator("#material").selectOption("slate");
-        await page.locator("#piece-style").selectOption("tiles");
+        await page.locator('#material [data-value="slate"]').click();
+        await page.locator('#piece-style [data-value="tiles"]').click();
         await play(page, "gunjin-shogi");
       },
     },
@@ -137,8 +137,8 @@ await takePictures({
         ["stratego-lite", "wood", "ink"],
         ["salpakan", "slate", "tiles"],
       ]) {
-        await page.locator("#material").selectOption(material);
-        await page.locator("#piece-style").selectOption(style);
+        await page.locator(`#material [data-value="${material}"]`).click();
+        await page.locator(`#piece-style [data-value="${style}"]`).click();
         await play(page, mode);
         boards.push(
           await page

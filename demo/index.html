@@ -11,34 +11,49 @@
   <main>
     <!--family-header-->
     <!--frame:header-->
-    <section class="controls" aria-label="Game settings">
-      <label><span data-say="mode"></span>
-        <select id="mode" aria-label="Game">
-          <option value="hidden-hasami" data-say="modeHasami">Hidden Hasami</option>
-          <option value="luzhanqi-mini" data-say="modeLuzhanqi">Luzhanqi Mini</option>
-          <option value="salpakan" data-say="modeSalpakan">Salpakan Classic</option>
-          <option value="stratego-lite" data-say="modeStratego">Hidden Capture Flag</option>
-          <option value="gunjin-shogi" data-say="modeGunjinShogi">Gunjin Shogi · Club Rules</option>
-        </select>
-      </label>
-      <label id="size-wrap"><span data-say="boardSize"></span>
-        <select id="size"><option value="9">9 × 9</option><option value="7">7 × 7</option></select>
-      </label>
-      <label><span data-say="language"></span>
-        <select id="language"><option value="en">English</option><option value="ja">日本語</option></select>
-      </label>
-      <label><span data-say="material"></span>
-        <select id="material"><option value="ivory" data-say="materialIvory">Ivory</option><option value="wood" data-say="materialWood">Wood</option><option value="slate" data-say="materialSlate">Slate</option></select>
-      </label>
-      <label><span data-say="pieceStyle"></span>
-        <select id="piece-style"><option value="ink" data-say="pieceInk">Ink</option><option value="tiles" data-say="pieceTiles">Tiles</option></select>
-      </label>
-      <button id="new" type="button" data-say="newMatch"></button>
+    <section class="setup" aria-label="Game settings">
+      <div class="fam-row">
+        <span class="fam-label" id="mode-label" data-say="mode">Game</span>
+        <fieldset class="fam-seg" id="mode" aria-labelledby="mode-label">
+          <button type="button" data-value="hidden-hasami" aria-pressed="true" data-say="modeHasami">Hidden Hasami</button>
+          <button type="button" data-value="luzhanqi-mini" aria-pressed="false" data-say="modeLuzhanqi">Luzhanqi Mini</button>
+          <button type="button" data-value="salpakan" aria-pressed="false" data-say="modeSalpakan">Salpakan Classic</button>
+          <button type="button" data-value="stratego-lite" aria-pressed="false" data-say="modeStratego">Hidden Capture Flag</button>
+          <button type="button" data-value="gunjin-shogi" aria-pressed="false" data-say="modeGunjinShogi">Gunjin Shogi · Club Rules</button>
+        </fieldset>
+      </div>
+      <div class="fam-row">
+        <span class="fam-label" id="size-label" data-say="boardSize">Board</span>
+        <fieldset class="fam-seg" id="size" aria-labelledby="size-label">
+          <button type="button" data-value="9" aria-pressed="true">9 × 9</button>
+          <button type="button" data-value="7" aria-pressed="false">7 × 7</button>
+        </fieldset>
+      </div>
+      <div class="fam-row">
+        <span class="fam-label" id="material-label" data-say="material">Board material</span>
+        <fieldset class="fam-seg" id="material" aria-labelledby="material-label">
+          <button type="button" data-value="ivory" aria-pressed="true" data-say="materialIvory">Ivory</button>
+          <button type="button" data-value="wood" aria-pressed="false" data-say="materialWood">Wood</button>
+          <button type="button" data-value="slate" aria-pressed="false" data-say="materialSlate">Slate</button>
+        </fieldset>
+      </div>
+      <div class="fam-row">
+        <span class="fam-label" id="piece-style-label" data-say="pieceStyle">Piece style</span>
+        <fieldset class="fam-seg" id="piece-style" aria-labelledby="piece-style-label">
+          <button type="button" data-value="ink" aria-pressed="true" data-say="pieceInk">Ink</button>
+          <button type="button" data-value="tiles" aria-pressed="false" data-say="pieceTiles">Tiles</button>
+        </fieldset>
+      </div>
+      <div class="fam-row">
+        <button id="new" class="fam-button" type="button" data-primary="true" data-say="newMatch">New game</button>
+      </div>
     </section>
-    <p class="notice" id="notice" role="status" aria-live="polite"></p>
     <section class="panel fam-felt"><div id="player"></div></section>
     <details class="rules"><summary data-say="rules">Rules</summary><a href="rules.md" data-say="allRules">Read the full rules</a></details>
-    <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" heading kinds="html module react vue angular svelte iframe" sizes="320 400 480" size="480" aspect="1.35" open-href="embed.html" docs-href="docs/index.html">
+    <section class="fam-panel card" aria-labelledby="embed-title">
+      <h2 id="embed-title" data-say="pageEmbed">Put it in your page</h2>
+      <p data-say="pageEmbedNote">Choose a game and how it looks, then copy the code.</p>
+    <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue angular svelte iframe" sizes="320 400 480" size="480" aspect="1.35" open-href="embed.html" docs-href="docs/index.html">
       <div slot="options" class="embed-options" id="embed-options">
         <div class="fam-row">
           <span class="fam-label" id="embed-game-label" data-say="mode">Game</span>
@@ -72,8 +87,17 @@
             <button type="button" data-value="tiles" data-say="pieceTiles">Tiles</button>
           </fieldset>
         </div>
+        <div class="fam-row">
+          <span class="fam-label" id="embed-size-label" data-say="embedSize">Size</span>
+          <fieldset class="fam-seg" data-choice="size" aria-labelledby="embed-size-label">
+            <button type="button" data-value="320">320</button>
+            <button type="button" data-value="400">400</button>
+            <button type="button" data-value="480">480</button>
+          </fieldset>
+        </div>
       </div>
     </kazoku-embed-panel>
+    </section>
     <!--family-unreviewed-->
     <!--frame:credits-->
     <!--family-footer-->

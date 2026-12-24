@@ -29,8 +29,9 @@ function refresh() {
     const name = group.dataset.choice;
     group.disabled = name === "board" && choices.game !== "hidden-hasami";
     for (const button of group.querySelectorAll("button"))
-      button.setAttribute("aria-pressed", String(button.dataset.value === String(choices[name])));
+      button.setAttribute("aria-pressed", String(!group.disabled && button.dataset.value === String(choices[name])));
   }
+  panel.setAttribute("size", String(choices.size));
   panel.openHref = embedAddress(now(), "");
   panel.update();
 }
@@ -39,7 +40,7 @@ for (const group of options.querySelectorAll("[data-choice]")) {
   const name = group.dataset.choice;
   for (const button of group.querySelectorAll("button"))
     button.addEventListener("click", () => {
-      choices[name] = name === "board" ? Number(button.dataset.value) : button.dataset.value;
+      choices[name] = name === "board" || name === "size" ? Number(button.dataset.value) : button.dataset.value;
       refresh();
     });
 }

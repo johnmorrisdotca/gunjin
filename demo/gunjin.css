@@ -2,53 +2,24 @@
   --intro-room: 8rem;
   --intro-room-wide: 5.25rem;
 }
-body {
-  margin: 0;
+kazoku-page-header {
+  margin-bottom: 12px;
 }
-main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: 1rem;
-  background: var(--surface);
-  color: var(--ink);
-}
-.controls label {
+.setup {
   display: grid;
-  gap: 0.3rem;
-  font-size: 0.9rem;
-  min-width: 0;
+  gap: 10px;
+  margin-bottom: 12px;
 }
-.controls select {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  text-overflow: ellipsis;
+/* One column of labels, here and in the embed panel's choices. */
+.setup .fam-row,
+.embed-options .fam-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  justify-items: start;
+  gap: 8px 14px;
 }
-.controls select,
-.controls button {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid #99927f;
-  border-radius: 0.55rem;
-  background: var(--page);
-  color: var(--ink);
-  font: inherit;
-}
-.controls button {
-  background: #365843;
-  color: white;
-  cursor: pointer;
-}
-.notice {
-  min-height: 1.5rem;
+.setup .fam-button {
+  grid-column: 2;
 }
 .panel {
   padding: 1rem;
@@ -115,16 +86,6 @@ main {
   padding: 1rem;
 }
 @media (max-width: 560px) {
-  main {
-    padding: 0.65rem;
-  }
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .controls label {
-    min-width: 0;
-  }
   .panel {
     padding: 0.45rem;
   }
@@ -135,17 +96,34 @@ main {
   color: var(--felt-ink);
 }
 
-kazoku-page-header {
-  margin-bottom: 12px;
+/* "Put it in your page". */
+.card {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
-
-kazoku-embed-panel {
-  display: block;
-  margin-top: 1rem;
+.card h2 {
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .embed-options {
   display: grid;
-  gap: 0.5rem;
+  gap: 8px;
+}
+.embed-options .fam-label {
+  font-weight: 400;
+}
+.embed-options fieldset {
+  min-inline-size: 0;
+  margin: 0;
+}
+body:not(.embedded) kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
 }
 
 /* The embed page: the game and the credit line, inside another site's frame. */

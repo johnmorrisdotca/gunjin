@@ -8,15 +8,14 @@ import { createMatch as createStrategoLiteMatch } from "./dist/stratego-lite.js"
 const controls = {
   mode: document.querySelector("#mode"),
   size: document.querySelector("#size"),
-  sizeWrap: document.querySelector("#size-wrap"),
-  language: document.querySelector("#language"),
   material: document.querySelector("#material"),
   pieceStyle: document.querySelector("#piece-style"),
   new: document.querySelector("#new"),
 };
+const choices = { mode: "hidden-hasami", size: "9", material: "ivory", pieceStyle: "ink" };
 const host = document.querySelector("#player");
-const notice = document.querySelector("#notice");
 let mounted;
+let language = "en";
 const pageLanguage = familyLanguage({
   id: "gunjin",
   words: {
@@ -34,7 +33,6 @@ const pageLanguage = familyLanguage({
       helpTip: "Show explanations for settings.",
       mode: "Game",
       boardSize: "Board",
-      language: "Language",
       material: "Board material",
       materialIvory: "Ivory",
       materialWood: "Wood",
@@ -43,6 +41,9 @@ const pageLanguage = familyLanguage({
       pieceInk: "Ink",
       pieceTiles: "Tiles",
       newMatch: "New game",
+      pageEmbed: "Put it in your page",
+      pageEmbedNote: "Choose a game and how it looks, then copy the code.",
+      embedSize: "Size",
       rules: "Rules",
       allRules: "Read the full rules",
       modeHasami: "Hidden Hasami",
@@ -65,7 +66,6 @@ const pageLanguage = familyLanguage({
       helpTip: "設定の説明を表示します。",
       mode: "ゲーム",
       boardSize: "盤の大きさ",
-      language: "言語",
       material: "盤の素材",
       materialIvory: "アイボリー",
       materialWood: "木目",
@@ -74,6 +74,9 @@ const pageLanguage = familyLanguage({
       pieceInk: "インク",
       pieceTiles: "タイル",
       newMatch: "新しい対局",
+      pageEmbed: "自分のページに入れる",
+      pageEmbedNote: "ゲームと見た目を選んで、コードをコピーします。",
+      embedSize: "大きさ",
       rules: "ルール",
       allRules: "ルールを読む",
       modeHasami: "隠し挟み将棋",
@@ -83,56 +86,48 @@ const pageLanguage = familyLanguage({
       modeGunjinShogi: "軍人将棋・将棋部ルール",
     },
   },
-  onChange: (language) => {
+  onChange: (next) => {
+    language = next;
     docsLink(language);
-    controls.language.value = language;
     mounted?.set({ language });
   },
 });
 
 function makeMatch() {
-  if (controls.mode.value === "hidden-hasami") {
-    const size = Number(controls.size.value);
+  if (choices.mode === "hidden-hasami") {
+    const size = Number(choices.size);
     return createHasamiMatch({ width: size, height: size });
   }
-  if (controls.mode.value === "luzhanqi-mini") return createLuzhanqiMiniMatch();
-  if (controls.mode.value === "salpakan") return createSalpakanMatch();
-  if (controls.mode.value === "stratego-lite") return createStrategoLiteMatch("stratego-lite");
+  if (choices.mode === "luzhanqi-mini") return createLuzhanqiMiniMatch();
+  if (choices.mode === "salpakan") return createSalpakanMatch();
+  if (choices.mode === "stratego-lite") return createStrategoLiteMatch("stratego-lite");
   return createGunjinShogiMatch("gunjin-shogi");
 }
 
 function start() {
   mounted?.destroy();
-  mounted = mountGunjin(host, makeMatch(), {
-    language: controls.language.value,
-    material: controls.material.value,
-    pieceStyle: controls.pieceStyle.value,
-    onChange: () => {
-      notice.textContent = "";
-    },
-  });
-  notice.textContent = "";
+  mounted = mountGunjin(host, makeMatch(), { language, material: choices.material, pieceStyle: choices.pieceStyle });
 }
 
-function syncControls() {
-  const hasami = controls.mode.value === "hidden-hasami";
-  controls.sizeWrap.hidden = !hasami;
+/** Marks the buttons chosen. Only Hidden Hasami has a board size to choose, and its row keeps its room either way. */
+function paint() {
+  controls.size.disabled = choices.mode !== "hidden-hasami";
+  for (const [name, group] of Object.entries(controls))
+    for (const button of group.querySelectorAll("button[data-value]"))
+      button.setAttribute("aria-pressed", String(!group.disabled && button.dataset.value === choices[name]));
 }
 
-controls.mode.addEventListener("change", syncControls);
-controls.new.addEventListener("click", start);
-for (const control of [controls.language, controls.material, controls.pieceStyle]) {
-  control.addEventListener("change", () => {
-    if (control === controls.language) pageLanguage.set(controls.language.value);
-    mounted?.set({
-      language: controls.language.value,
-      material: controls.material.value,
-      pieceStyle: controls.pieceStyle.value,
+for (const [name, group] of Object.entries(controls))
+  for (const button of group.querySelectorAll("button[data-value]"))
+    button.addEventListener("click", () => {
+      choices[name] = button.dataset.value;
+      paint();
+      if (name === "material" || name === "pieceStyle")
+        mounted?.set({ material: choices.material, pieceStyle: choices.pieceStyle });
     });
-  });
-}
-controls.language.value = pageLanguage.lang;
-syncControls();
+controls.new.addEventListener("click", start);
+language = pageLanguage.lang;
+paint();
 start();
 
 function docsLink(language) {
