@@ -7,9 +7,13 @@ test("Docs follows initial and live language under the Pages prefix", async ({ p
   const docs = page.locator('[data-say="pageDocs"]');
   await expect(docs).toHaveText("ドキュメント");
   await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
-  await page.locator('button[data-lang="en"]').click();
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await expect(docs).toHaveAttribute("href", "docs/index.html");
-  await page.locator('button[data-lang="ja"]').click();
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await docs.click();
   await expect(page).toHaveURL(`${baseURL}docs/ja/index.html`);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
@@ -23,6 +27,7 @@ test("API reference returns to the native player through Japanese docs", async (
   await page.locator("#hasami-createHasamiMatch h3 a").click();
   await expect(page.locator("h1")).toContainText("createHasamiMatch");
   await expect(page.locator("main")).toContainText("size");
+  await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await page.getByRole("link", { name: "デモ", exact: true }).click();
   await expect(page.locator("#player .gj-root")).toBeVisible();

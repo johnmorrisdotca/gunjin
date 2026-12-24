@@ -18,7 +18,10 @@ test("the API reference covers every entry and fits a phone", async ({ page, bas
     await page.locator("#views-viewForPlayer h3 a").click();
     await expect(page.locator("h1")).toContainText("viewForPlayer");
     await expect(page.locator("main pre").first()).toBeVisible();
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
     await expect(page.locator(`a[href="https://www.npmjs.com/package/${pkg.name}"]`)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.locator("header .lang-opener").click();
     await page.locator('header .lang a[data-lang="ja"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   }
