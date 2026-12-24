@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gunjin from jsDelivr</title>
+  </head>
+  <body>
+<div id="gunjin" style="max-width: 480px"></div>
+<script type="module">
+  import { createMatch } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/gunjin@0/dist/gunjin-shogi.js";
+  import { mountGunjin } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/gunjin@0/dist/play.js";
+
+  mountGunjin(document.querySelector("#gunjin"), createMatch("hidden-hasami", { width: 9, height: 9 }), {
+    language: "en",
+    material: "ivory",
+    pieceStyle: "ink",
+  });
+</script>
+  </body>
+</html>
