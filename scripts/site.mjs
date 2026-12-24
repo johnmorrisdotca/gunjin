@@ -2,8 +2,15 @@
 // head, header and footer, with the family's stylesheet, Gunjin's own, the page's script and the compiled
 // library beside it (site/dist, so that the page imports ./dist and works under /gunjin/ as well as at a root).
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
+import {
+  FAMILY_SCRIPT,
+  familyFooter,
+  familyHead,
+  familyHeader,
+  familyUnreviewed,
+} from "@johnmorrisdotca/kazoku-ui/family-template";
 import { API_CSS, apiPage } from "./api.mjs";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "gunjin";
@@ -16,14 +23,9 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("docs/RULES.md", "site/rules.md");
-// The docs builder also uses this generated stylesheet. Keep the shared source intact.
-const familyCss = readFileSync("demo/family.css", "utf8").replace(
-  /^\/\* sha256 of every line after this one: [0-9a-f]+ \*\/\r?\n/,
-  "",
-);
 writeFileSync(
   "site/family.css",
-  `${familyCss}\n/* WCAG AA contrast on the light page. */\n:root { --muted: #646961; }\n`,
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n/* WCAG AA contrast on the light page. */\n:root { --muted: #646961; }\n`,
 );
 const page = readFileSync("demo/index.html", "utf8")
   .replace(
@@ -51,7 +53,10 @@ const page = readFileSync("demo/index.html", "utf8")
   )
   .replace("<!--family-footer-->", familyFooter({ id }))
   .replace("<!--family-unreviewed-->", familyUnreviewed({ id }))
-  .replace("<!--family-script-->", `<script>${FAMILY_SCRIPT}</script>`);
+  .replace(
+    "<!--family-script-->",
+    `<script>${FAMILY_SCRIPT}</script>\n  <script type="module" src="kazoku-parts.js"></script>`,
+  );
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
