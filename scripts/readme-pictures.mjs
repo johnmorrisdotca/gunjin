@@ -25,21 +25,21 @@ const GAMES = {
 
 /** Start a game of a mode (at a size, for Hidden Hasami), and wait for its setup screen. */
 async function begin(page, mode, size) {
-  await page.getByLabel("Game", { exact: true }).selectOption(mode);
-  if (size) await page.locator("#size").selectOption(String(size));
+  await page.locator(`#mode [data-value="${mode}"]`).click();
+  if (size) await page.locator(`#size [data-value="${String(size)}"]`).click();
   await page.getByRole("button", { name: /^(New game|新しい対局)$/ }).click();
-  await page.waitForSelector(".gj-cell");
+  await page.waitForSelector("#player .gj-cell");
 }
 
 /** Tap a side's cells in roster order, then give the device on. `handoff` stops at the screen that hides the board. */
 async function arrange(page, cells, { handoff = false } = {}) {
-  for (const cell of cells) await page.locator(`.gj-cell[data-cell="${cell}"]`).click();
-  await page.locator(".gj-primary").first().click();
+  for (const cell of cells) await page.locator(`#player .gj-cell[data-cell="${cell}"]`).click();
+  await page.locator("#player .gj-primary").first().click();
   if (handoff) {
-    await page.waitForSelector(".gj-pass");
+    await page.waitForSelector("#player .gj-pass");
     return;
   }
-  await page.locator(".gj-pass .gj-primary").click();
+  await page.locator("#player .gj-pass .gj-primary").click();
 }
 
 /** Both sides arranged, the first side to move: the board each opens on. */
@@ -48,14 +48,14 @@ async function play(page, mode, size) {
   const { first, second } = GAMES[size ? `${mode}-${size}` : mode];
   await arrange(page, first);
   await arrange(page, second);
-  await page.locator(".gj-status").waitFor();
+  await page.locator("#player .gj-status").waitFor();
 }
 
 const PLAYING = (subject, mode, extra = {}) => ({
   subject,
   views: ["desk"],
-  ready: ".gj-cell",
-  target: ".gj-root",
+  ready: "#player .gj-cell",
+  target: "#player .gj-root",
   prepare: (page) => play(page, mode, extra.size),
   ...extra,
 });
@@ -66,17 +66,17 @@ await takePictures({
     {
       subject: "hero",
       views: ["desk", "phone"],
-      height: 1240,
-      ready: ".gj-cell",
+      height: 1204,
+      ready: "#player .gj-cell",
       async prepare(page, { view }) {
         if (view === "phone") {
           await page.goto("http://gunjin.test/?lang=ja");
-          await page.waitForSelector(".gj-cell");
+          await page.waitForSelector("#player .gj-cell");
         }
         await play(page, "hidden-hasami", 7);
         if (view === "phone")
           await page
-            .locator(".gj-root")
+            .locator("#player .gj-root")
             .evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 8));
         else await page.evaluate(() => window.scrollTo(0, 0));
       },
@@ -90,19 +90,19 @@ await takePictures({
     {
       subject: "setup",
       views: ["desk"],
-      ready: ".gj-cell",
-      target: ".gj-root",
+      ready: "#player .gj-cell",
+      target: "#player .gj-root",
       async prepare(page) {
         await begin(page, "salpakan");
-        for (const cell of GAMES.salpakan.first) await page.locator(`.gj-cell[data-cell="${cell}"]`).click();
+        for (const cell of GAMES.salpakan.first) await page.locator(`#player .gj-cell[data-cell="${cell}"]`).click();
       },
     },
     // The screen that hides the board while the device changes hands.
     {
       subject: "handoff",
       views: ["phone"],
-      ready: ".gj-cell",
-      target: ".gj-root",
+      ready: "#player .gj-cell",
+      target: "#player .gj-root",
       async prepare(page) {
         await begin(page, "luzhanqi-mini");
         await arrange(page, GAMES["luzhanqi-mini"].first, { handoff: true });
@@ -112,11 +112,11 @@ await takePictures({
     {
       subject: "slate-tiles",
       views: ["desk"],
-      ready: ".gj-cell",
-      target: ".gj-root",
+      ready: "#player .gj-cell",
+      target: "#player .gj-root",
       async prepare(page) {
-        await page.locator("#material").selectOption("slate");
-        await page.locator("#piece-style").selectOption("tiles");
+        await page.locator('#material [data-value="slate"]').click();
+        await page.locator('#piece-style [data-value="tiles"]').click();
         await play(page, "gunjin-shogi");
       },
     },
@@ -126,7 +126,7 @@ await takePictures({
   // piece styles; the icon is a corner of the Gunjin Shogi board in a frame of its own, the two sides facing each
   // other, without the rank letters.
   thumbnail: {
-    ready: ".gj-cell",
+    ready: "#player .gj-cell",
     target: "#thumbnail-stage",
     icon: { target: "#thumbnail-icon" },
     label: "Gunjin 軍人",
@@ -137,12 +137,12 @@ await takePictures({
         ["stratego-lite", "wood", "ink"],
         ["salpakan", "slate", "tiles"],
       ]) {
-        await page.locator("#material").selectOption(material);
-        await page.locator("#piece-style").selectOption(style);
+        await page.locator(`#material [data-value="${material}"]`).click();
+        await page.locator(`#piece-style [data-value="${style}"]`).click();
         await play(page, mode);
         boards.push(
           await page
-            .locator(".gj-board svg")
+            .locator("#player .gj-board svg")
             .first()
             .evaluate((svg) => svg.outerHTML),
         );

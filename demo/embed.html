@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One game of Gunjin and nothing else, for another site's iframe. Its address says which game and how it looks:
+     embed.html?game=hidden-hasami&board=7&material=wood&pieces=tiles&lang=ja&theme=dark
+     It stores nothing, tracks nothing and loads nothing from anywhere else. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gunjin</title>
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="gunjin.css" />
+  </head>
+  <body class="embedded">
+    <main>
+      <h1 class="fam-sr" id="title">Gunjin</h1>
+      <section class="panel fam-felt" aria-labelledby="title"><div id="player"></div></section>
+      <!--frame:credits-->
+    </main>
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="embed.js"></script>
+  </body>
+</html>
