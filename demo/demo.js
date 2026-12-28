@@ -23,7 +23,6 @@ const pageLanguage = familyLanguage({
       pitch: "Five hidden-rank strategy games for two people sharing one device.",
       name: "Gunjin (軍人) is Japanese for a soldier, and the first word of Gunjin Shogi, soldier chess.",
       nameLink: "About the name",
-      pageRules: "Rules",
       pageDocs: "Docs",
       pageApi: "API",
       foot: "Play together, one device at a time.",
@@ -44,7 +43,27 @@ const pageLanguage = familyLanguage({
       pageEmbed: "Put it in your page",
       pageEmbedNote: "Choose a game and how it looks, then copy the code.",
       embedSize: "Size",
-      rules: "Rules",
+      howAim: "The aim",
+      howAimText: "Find and take the other side's most important piece, without seeing which pieces are which.",
+      howSetup: "Setting up",
+      howSetupText: "Place your pieces in secret, then pass the device. The other player does the same.",
+      howTurn: "A turn",
+      howTurnText:
+        "Tap one of your pieces, then a square. Pass the device after each move, so that nobody sees the other side's ranks.",
+      howHasami: "Hidden Hasami",
+      howHasamiText: "Pieces slide in straight lines and take what they sandwich. Take the hidden leader to win.",
+      howLuzhanqi: "Luzhanqi Mini",
+      howLuzhanqiText:
+        "Pieces move one square. The higher rank wins a battle, bombs remove both pieces, and engineers clear mines. Take the flag to win.",
+      howSalpakan: "Salpakan Classic",
+      howSalpakanText:
+        "Pieces move one square. The higher rank wins, spies beat officers, and privates beat spies. Take the flag, or bring yours to the far row and keep it there for a turn.",
+      howFlag: "Hidden Capture Flag",
+      howFlagText:
+        "Forty pieces a side on a board with two lakes. Scouts go any distance, miners clear bombs, and a spy can take the marshal. Take the flag to win.",
+      howShogi: "Gunjin Shogi",
+      howShogiText:
+        "Soldier chess by a school club's rules, with planes, tanks and mines. Take the flag or enter the other side's headquarters to win.",
       allRules: "Read the full rules",
       modeHasami: "Hidden Hasami",
       modeLuzhanqi: "Luzhanqi Mini",
@@ -56,7 +75,6 @@ const pageLanguage = familyLanguage({
       pitch: "一台の端末を二人で使う、階級を隠す五つの対戦ゲームです。",
       name: "「軍人」は兵士のことで、軍人将棋の最初の言葉です。",
       nameLink: "名前について",
-      pageRules: "ルール",
       pageDocs: "ドキュメント",
       pageApi: "API",
       foot: "一台の端末で一緒に遊べます。",
@@ -77,7 +95,27 @@ const pageLanguage = familyLanguage({
       pageEmbed: "自分のページに入れる",
       pageEmbedNote: "ゲームと見た目を選ぶと、コードをコピーできます。",
       embedSize: "大きさ",
-      rules: "ルール",
+      howAim: "目標",
+      howAimText: "どの駒が何かわからないまま、相手のいちばん大切な駒を見つけて取ります。",
+      howSetup: "並べる",
+      howSetupText: "相手に見えないように自分の駒を並べて、端末を渡します。相手も同じように並べます。",
+      howTurn: "手番",
+      howTurnText:
+        "自分の駒をタップしてから、マスをタップします。相手の駒の階級が見えないように、1手ごとに端末を渡します。",
+      howHasami: "隠し挟み将棋",
+      howHasamiText: "駒はまっすぐ何マスでも進み、挟んだ駒を取ります。隠れている指揮官を取ると勝ちです。",
+      howLuzhanqi: "陸戦棋ミニ",
+      howLuzhanqiText:
+        "駒は1マスずつ進みます。階級の高い駒が勝ち、爆弾は両方の駒をなくし、工兵は地雷を取りのぞきます。軍旗を取ると勝ちです。",
+      howSalpakan: "サルパカン・クラシック",
+      howSalpakanText:
+        "駒は1マスずつ進みます。階級の高い駒が勝ちますが、スパイは将校に、兵卒はスパイに勝ちます。旗を取るか、自分の旗をいちばん奥の列まで進めて1手番守ると勝ちです。",
+      howFlag: "隠し旗取り",
+      howFlagText:
+        "湖が2つある盤で、40枚ずつの駒を使います。斥候は何マスでも進み、工兵は爆弾を取りのぞき、スパイは元帥を取れます。旗を取ると勝ちです。",
+      howShogi: "軍人将棋",
+      howShogiText:
+        "将棋部のルールで遊ぶ軍人将棋です。飛行機、戦車、地雷もあります。軍旗を取るか、相手の司令部に入ると勝ちです。",
       allRules: "ルールを読む",
       modeHasami: "隠し挟み将棋",
       modeLuzhanqi: "陸戦棋ミニ",
@@ -131,8 +169,7 @@ paint();
 start();
 
 function docsLink(language) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(pageLanguage.lang);

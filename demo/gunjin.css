@@ -1,9 +1,6 @@
+/* These words are short, so a phone keeps less room for them than the family does. */
 :root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
-}
-kazoku-page-header {
-  margin-bottom: 12px;
+  --intro-room: 14.5rem;
 }
 .setup {
   display: grid;
@@ -41,26 +38,15 @@ kazoku-page-header {
     grid-column: 1;
   }
 }
-/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
-@media (max-width: 1099px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-/* On a phone the language button and the Menu take a row of their own, and the games one row each, so that either language keeps the board where it is. */
+/* On a phone the games take one row each, so that either language keeps the board where it is. */
 @media (max-width: 560px) {
-  header nav::after {
-    content: "";
-    flex-basis: 100%;
-    order: 1;
-  }
-  header nav kazoku-language-picker,
-  header nav kazoku-menu {
-    order: 2;
-  }
   #mode {
     display: grid;
     grid-template-columns: max-content;
+  }
+  .setup .fam-row {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    column-gap: 8px;
   }
   .setup .fam-seg button {
     padding-inline: 8px;
@@ -127,9 +113,6 @@ kazoku-page-header {
 .gj-setup-count {
   margin: 0.65rem 0;
 }
-.rules {
-  padding: 1rem;
-}
 @media (max-width: 560px) {
   .panel {
     padding: 0.45rem;
@@ -142,18 +125,19 @@ kazoku-page-header {
 }
 
 /* "Put it in your page". */
-.card {
-  margin-top: 24px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+.embed-own {
+  display: grid;
+  gap: 10px;
 }
-.card h2 {
-  font-size: 1.05rem;
+.embed-own > * {
+  min-width: 0;
 }
-.card p {
-  color: var(--muted);
-  font-size: 0.9rem;
+.embed-own h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.embed-own p {
+  margin: 0;
 }
 .embed-options {
   display: grid;
@@ -166,11 +150,6 @@ kazoku-page-header {
   min-inline-size: 0;
   margin: 0;
 }
-body:not(.embedded) kazoku-page-credits {
-  display: block;
-  margin-top: 24px;
-}
-
 /* The embed page: the game and the credit line, inside another site's frame. */
 .embedded main {
   padding: 0;

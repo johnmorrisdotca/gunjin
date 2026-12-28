@@ -13,20 +13,20 @@ async function open(page, baseURL, address) {
 
 test("the page says what it is, has a way home and credits its sources", async ({ page, baseURL }) => {
   const errors = await open(page, baseURL, "?lang=en");
-  await expect(page.locator("kazoku-page-header")).toContainText("Hidden-rank strategy games");
-  await expect(page.locator("kazoku-page-credits")).toContainText("Gunjin draws the boards and pieces");
+  await expect(page.locator("header h1")).toContainText("Gunjin");
+  await expect(page.locator("footer")).toContainText("Gunjin draws the boards and pieces");
+  await expect(page.locator('footer a[href$="/gunjin/blob/main/docs/RULES.md"]').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-for (const [lang, pitch, rules, all] of [
-  ["en", "Five hidden-rank strategy games for two people sharing one device.", "Rules", "Read the full rules"],
-  ["ja", "一台の端末を二人で使う、階級を隠す五つの対戦ゲームです。", "ルール", "ルールを読む"],
+for (const [lang, pitch, all] of [
+  ["en", "Five hidden-rank strategy games for two people sharing one device.", "Read the full rules"],
+  ["ja", "一台の端末を二人で使う、階級を隠す五つの対戦ゲームです。", "ルールを読む"],
 ])
   test(`the page's first sentence and its rules read right in ${lang}`, async ({ page, baseURL }) => {
     await open(page, baseURL, `?lang=${lang}`);
     await expect(page.locator('[data-say="pitch"]')).toHaveText(pitch);
-    await expect(page.locator(".rules summary")).toHaveText(rules);
-    await expect(page.locator(".rules a")).toHaveText(all);
+    await expect(page.locator('#how a[href="rules.md"]')).toHaveText(all);
   });
 
 test("the embed page draws the game its address names, in its language, with the credit line", async ({
@@ -58,7 +58,7 @@ test("the credit line shows without scrolling in the frame the iframe code asks 
 });
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page, baseURL }) => {
-  const errors = await open(page, baseURL, "?lang=en");
+  const errors = await open(page, baseURL, "?lang=en#embed-panel");
   const panel = page.getByTestId("embed-panel");
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.locator('[part="code"]')).toContainText('createMatch("hidden-hasami", { width: 9, height: 9 })');
