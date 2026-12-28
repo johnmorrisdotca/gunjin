@@ -10,7 +10,8 @@
 <body>
   <main>
     <!--family-header-->
-    <!--frame:header-->
+    <!--family:tabs-->
+    <!--tab:play-->
     <section class="setup" aria-label="Game settings">
       <div class="fam-row">
         <span class="fam-label" id="mode-label" data-say="mode">Game</span>
@@ -51,8 +52,20 @@
       </div>
     </section>
     <section class="panel fam-felt"><div id="player"></div></section>
-    <details class="rules"><summary data-say="rules">Rules</summary><a href="rules.md" data-say="allRules">Read the full rules</a></details>
-    <section class="fam-panel card" aria-labelledby="embed-title">
+    <!--tab:how-->
+    <dl class="fam-facts">
+      <div><dt data-say="howAim"></dt><dd data-say="howAimText"></dd></div>
+      <div><dt data-say="howSetup"></dt><dd data-say="howSetupText"></dd></div>
+      <div><dt data-say="howTurn"></dt><dd data-say="howTurnText"></dd></div>
+      <div><dt data-say="howHasami"></dt><dd data-say="howHasamiText"></dd></div>
+      <div><dt data-say="howLuzhanqi"></dt><dd data-say="howLuzhanqiText"></dd></div>
+      <div><dt data-say="howSalpakan"></dt><dd data-say="howSalpakanText"></dd></div>
+      <div><dt data-say="howFlag"></dt><dd data-say="howFlagText"></dd></div>
+      <div><dt data-say="howShogi"></dt><dd data-say="howShogiText"></dd></div>
+    </dl>
+    <p><a href="rules.md" data-say="allRules">Read the full rules</a></p>
+    <!--tab:use-->
+    <section class="embed-own" aria-labelledby="embed-title" id="embed">
       <h2 id="embed-title" data-say="pageEmbed">Put it in your page</h2>
       <p data-say="pageEmbedNote">Choose a game and how it looks, then copy the code.</p>
     <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue angular svelte iframe" sizes="320 400 480" size="480" aspect="1.35" open-href="embed.html" docs-href="docs/index.html">
@@ -100,8 +113,8 @@
       </div>
     </kazoku-embed-panel>
     </section>
+    <!--/family:tabs-->
     <!--family-unreviewed-->
-    <!--frame:credits-->
     <!--family-footer-->
   </main>
   <!--family-script-->

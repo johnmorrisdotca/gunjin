@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-28
+
 ### Added
 
 - The demo says what it is and credits its sources, has an embed page for an iframe, and has a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. デモに、ページ上部の説明とクレジットを加えました。iframe 用の埋め込みページと、「自分のページに入れる」パネルも用意しました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。
@@ -15,6 +17,7 @@ All notable changes to this project are written here. The format follows
 
 - The demo has the family's newest header, with the language button beside the Menu, and the board material and piece style choices are in Japanese too. デモのヘッダーをファミリーの最新のものにしました。言語のボタンはメニューの横にあります。盤の素材と駒の形の選択肢も日本語で表示します。
 - The demo's settings are rows of buttons instead of drop-down lists, and the language is chosen with the header's button. デモの設定は、ドロップダウンではなくボタンの列にしました。言語はヘッダーのボタンで選びます。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [0.4.1] - 2026-12-23
 

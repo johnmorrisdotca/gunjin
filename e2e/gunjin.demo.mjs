@@ -38,7 +38,7 @@ test("phone play with hidden opponent ranks matches its screenshot", async ({ pa
   await expect(page.locator('#player svg g[data-hidden="true"]')).toHaveCount(9);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.mouse.move(0, 0);
-  await expect(page.locator("main > .panel")).toHaveScreenshot("hidden-ranks.png", {
+  await expect(page.locator("main .panel.fam-felt")).toHaveScreenshot("hidden-ranks.png", {
     animations: "disabled",
     caret: "hide",
     scale: "css",
