@@ -73,8 +73,10 @@ test("Put it in your page keeps every choice, code tab, action and credit", asyn
     const buttons = options.locator(`[data-choice="${name}"] button`);
     await expect(buttons).toHaveCount(values.length);
     for (const [index, value] of values.entries()) {
-      await expect(buttons.nth(index)).toHaveAttribute("data-value", value);
-      await expect(buttons.nth(index)).toBeVisible();
+      const button = buttons.nth(index);
+      await expect(button).toHaveAttribute("data-value", value);
+      await expect(button).toBeVisible();
+      await expect(button).toBeEnabled();
     }
   }
   await expect(panel.getByRole("tab")).toHaveCount(7);
@@ -97,7 +99,7 @@ for (const theme of ["light", "dark"])
       ["vue", '<script setup lang="ts">'],
       ["angular", "ngAfterViewInit()"],
       ["svelte", "onMount("],
-      ["iframe", "embed.html?game=hidden-hasami"],
+      ["iframe", 'src="https://johnmorrisdotca.github.io/gunjin/embed.html?game=hidden-hasami&amp;'],
     ]) {
       const tab = panel.locator(`[data-kind="${kind}"]`);
       await tab.click();
@@ -108,6 +110,7 @@ for (const theme of ["light", "dark"])
       const game = kind === "iframe" ? preview.frameLocator("iframe") : preview;
       await expect(game.locator(".gj-cell")).toHaveCount(81);
       await expect(game.locator(".gj-cell").first()).toBeVisible();
+      await expect(game.locator(".gj-setup-count")).toContainText("1 / 9");
       if (process.env.GUNJIN_EMBED_PICTURES === "1")
         await page.locator("#embed").screenshot({
           path: testInfo.outputPath(`${testInfo.project.name}-${theme}-${kind}.png`),
