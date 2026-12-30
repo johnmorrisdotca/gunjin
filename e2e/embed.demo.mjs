@@ -1,4 +1,5 @@
 // The page header and credits, the embed page and "Put it in your page", as a person meets them.
+import process from "node:process";
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { servePages } from "./serve.mjs";
@@ -56,6 +57,69 @@ test("the credit line shows without scrolling in the frame the iframe code asks 
     await expect(page.locator("kazoku-page-credits")).toBeInViewport({ ratio: 1 });
   }
 });
+
+test("Put it in your page keeps every choice, code tab, action and credit", async ({ page, baseURL }) => {
+  await open(page, baseURL, "?lang=en#embed-panel");
+  const panel = page.getByTestId("embed-panel");
+  const options = panel.locator('[slot="options"]');
+  await expect(options.locator("fieldset")).toHaveCount(5);
+  for (const [name, values] of [
+    ["game", ["hidden-hasami", "luzhanqi-mini", "salpakan", "stratego-lite", "gunjin-shogi"]],
+    ["board", ["9", "7"]],
+    ["material", ["ivory", "wood", "slate"]],
+    ["pieces", ["ink", "tiles"]],
+    ["size", ["320", "400", "480"]],
+  ]) {
+    const buttons = options.locator(`[data-choice="${name}"] button`);
+    await expect(buttons).toHaveCount(values.length);
+    for (const [index, value] of values.entries()) {
+      const button = buttons.nth(index);
+      await expect(button).toHaveAttribute("data-value", value);
+      await expect(button).toBeVisible();
+      await expect(button).toBeEnabled();
+    }
+  }
+  await expect(panel.getByRole("tab")).toHaveCount(7);
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\.html\?game=hidden-hasami&/);
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT");
+});
+
+for (const theme of ["light", "dark"])
+  test(`every code tab shows the chosen game in ${theme}`, async ({ page, baseURL }, testInfo) => {
+    await page.emulateMedia({ colorScheme: theme });
+    const errors = await open(page, baseURL, `?lang=en&theme=${theme}#embed-panel`);
+    const panel = page.getByTestId("embed-panel");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (const [kind, line] of [
+      ["html", '<script type="module">'],
+      ["module", 'document.querySelector<HTMLElement>("#gunjin")'],
+      ["react", "useEffect("],
+      ["vue", '<script setup lang="ts">'],
+      ["angular", "ngAfterViewInit()"],
+      ["svelte", "onMount("],
+      ["iframe", 'src="https://johnmorrisdotca.github.io/gunjin/embed.html?game=hidden-hasami&amp;'],
+    ]) {
+      const tab = panel.locator(`[data-kind="${kind}"]`);
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      await expect(panel.locator('[part="code"]')).toContainText(line);
+      const preview = panel.locator('[part="preview"]');
+      if (kind === "iframe") await preview.locator("iframe").scrollIntoViewIfNeeded();
+      const game = kind === "iframe" ? preview.frameLocator("iframe") : preview;
+      await expect(game.locator(".gj-cell")).toHaveCount(81);
+      await expect(game.locator(".gj-cell").first()).toBeVisible();
+      await expect(game.locator(".gj-setup-count")).toContainText("1 / 9");
+      if (process.env.GUNJIN_EMBED_PICTURES === "1")
+        await page.locator("#embed").screenshot({
+          path: testInfo.outputPath(`${testInfo.project.name}-${theme}-${kind}.png`),
+          animations: "disabled",
+          scale: "css",
+        });
+    }
+    expect(errors).toEqual([]);
+  });
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page, baseURL }) => {
   const errors = await open(page, baseURL, "?lang=en#embed-panel");

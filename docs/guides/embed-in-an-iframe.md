@@ -7,6 +7,10 @@ description: Show a game on a page that cannot run your script, with one iframe 
 
 An iframe of the embed page needs no code of your own. It holds one game for two people on one device, and keeps it apart from your page's styles.
 
+In the [demo](https://johnmorrisdotca.github.io/gunjin/?lang=en#use), open **Use it** and find **Put it in your page**. Choose a game, board material, piece style and width (320, 400 or 480 pixels). For Hidden Hasami, you can also choose a 7 × 7 or 9 × 9 board.
+
+Select **iframe** to try the game in the preview. **Open the embed page** shows it on its own. Choose **Copy code** to paste the iframe into your page. The other tabs give you HTML, ES module, React, Vue, Angular and Svelte code.
+
 ```html
 <!doctype html>
 <html lang="en">
