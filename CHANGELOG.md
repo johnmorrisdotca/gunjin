@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-29
+
 ### Changed
 
 - The iframe guide now shows how to preview a game and copy its code from the demo. iframe のガイドに、デモでゲームを試してコードをコピーする手順を加えました。
